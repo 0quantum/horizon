@@ -3,6 +3,8 @@
    під нею «Horizon» → екран розкривається вздовж горизонту (верх угору, низ униз).
    ~1.8 с. Тап/клік/будь-яка клавіша — одразу до розкриття. prefers-reduced-motion — без інтро. */
 (() => {
+  // перемикання мови перезавантажує сторінку — інтро вдруге не показуємо
+  if (sessionStorage.getItem('horizon-skip-intro') === '1') { sessionStorage.removeItem('horizon-skip-intro'); return; }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
 
   const root = document.documentElement;

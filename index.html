@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" id="tc" content="#ECEFEE">
-<script>try{var t=localStorage.getItem('horizon-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var t=localStorage.getItem('horizon-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}try{document.documentElement.lang=localStorage.getItem('horizon-lang')==='en'?'en':'uk'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500&display=swap">
-<meta name="description" content="Horizon: гортай молодіжні активності Півночі та Балтії.">
+<meta name="description" id="desc" content="Horizon: гортай молодіжні активності Півночі та Балтії.">
 <title>Horizon</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D93A4F'/%3E%3Cpath d='M8 21a8 8 0 0 1 16 0z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
@@ -47,7 +47,8 @@ html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root
 .theme-btn .sun,.theme-btn .moon{transform-box:fill-box;transform-origin:center;transition:opacity .35s,transform .6s var(--spring)}
 .theme-btn .sun{opacity:var(--sun-o);transform:rotate(calc((1 - var(--sun-o)) * -90deg)) scale(calc(.4 + var(--sun-o) * .6))}
 .theme-btn .moon{opacity:calc(1 - var(--sun-o));transform:rotate(calc(var(--sun-o) * 90deg)) scale(calc(1 - var(--sun-o) * .6))}
-.actions{display:flex;gap:8px;align-items:center}
+.actions{display:flex;gap:8px;align-items:center;flex:none}
+.lang-btn{font-size:12.5px;font-weight:700;letter-spacing:.03em;font-variant-numeric:tabular-nums;color:var(--ink-2)}
 .brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 
 /* brand */
@@ -202,21 +203,21 @@ dialog::backdrop{background:rgba(10,12,14,.45);backdrop-filter:blur(4px);-webkit
 <div class="app">
 
   <section class="screen" id="pick" hidden>
-    <div class="brand-row"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#D93A4F"/><path d="M8 21a8 8 0 0 1 16 0z" fill="#fff"/></svg>Horizon</div><button class="round theme-btn" aria-label="Перемкнути світлу чи темну тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
+    <div class="brand-row"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#D93A4F"/><path d="M8 21a8 8 0 0 1 16 0z" fill="#fff"/></svg>Horizon</div><div class="actions"><button class="round lang-btn" data-ta="lang" data-t="langCode">EN</button><button class="round theme-btn" data-ta="theme" aria-label="Перемкнути світлу чи темну тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div></div>
     <div class="hero">
-      <h1>Знайди свою <em>справу</em> на цей тиждень.</h1>
-      <p>Обери країну. Гортай молодіжні активності поруч. Залишай ті, що запалюють.</p>
+      <h1 data-t="hero">Знайди свою <em>справу</em> на цей тиждень.</h1>
+      <p data-t="lede">Обери країну. Гортай молодіжні активності поруч. Залишай ті, що запалюють.</p>
     </div>
     <div id="groups"></div>
-    <p class="foot">Для 14–30 років. Поки що Північ і Балтія, згодом більше країн.</p>
+    <p class="foot" data-t="foot">Для 14–30 років. Поки що Північ і Балтія, згодом більше країн.</p>
   </section>
 
   <section class="screen" id="swipe" hidden>
-    <h1 class="sr">Гортай активності</h1>
+    <h1 class="sr" data-t="srSwipe">Гортай активності</h1>
     <div class="top">
-      <button class="chip" id="country" aria-label="Змінити країну"></button>
-      <div class="actions"><button class="round theme-btn" aria-label="Перемкнути світлу чи темну тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
-      <button class="saved-btn" id="savedBtn" aria-label="Збережені активності">
+      <button class="chip" id="country" data-ta="country" aria-label="Змінити країну"></button>
+      <div class="actions"><button class="round lang-btn" data-ta="lang" data-t="langCode">EN</button><button class="round theme-btn" data-ta="theme" aria-label="Перемкнути світлу чи темну тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+      <button class="saved-btn" id="savedBtn" data-ta="saved" aria-label="Збережені активності">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.2 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.7 0 5.9 3.7 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
         <span class="count" id="count"></span>
       </button></div>
@@ -226,23 +227,23 @@ dialog::backdrop{background:rgba(10,12,14,.45);backdrop-filter:blur(4px);-webkit
     <div class="deck" id="deck">
       <div class="empty" id="empty" hidden>
         <div class="dawn" aria-hidden="true"><i></i></div>
-        <h3>Це весь горизонт.</h3>
+        <h3 data-t="emptyH">Це весь горизонт.</h3>
         <p id="emptyText"></p>
         <div class="row">
-          <button class="cta" id="seeSaved">Збережене</button>
-          <button class="ghost" id="restart">Почати знову</button>
+          <button class="cta" id="seeSaved" data-t="seeSaved">Збережене</button>
+          <button class="ghost" id="restart" data-t="restart">Почати знову</button>
         </div>
       </div>
     </div>
 
     <div class="controls">
-      <button class="btn sm" id="undo" aria-label="Скасувати останній свайп" disabled>
+      <button class="btn sm" id="undo" data-ta="undo" aria-label="Скасувати останній свайп" disabled>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
       </button>
-      <button class="btn lg no" id="no" aria-label="Пропустити">
+      <button class="btn lg no" id="no" data-ta="no" aria-label="Пропустити">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
-      <button class="btn lg yes" id="yes" aria-label="Зберегти">
+      <button class="btn lg yes" id="yes" data-ta="yes" aria-label="Зберегти">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.2 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.7 0 5.9 3.7 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
       </button>
       <span class="btn sm" aria-hidden="true" style="visibility:hidden"></span>
@@ -254,8 +255,8 @@ dialog::backdrop{background:rgba(10,12,14,.45);backdrop-filter:blur(4px);-webkit
   <div class="sheet">
     <div class="grabber"></div>
     <div class="sheet-head">
-      <h2 id="sheetTitle">Твій горизонт</h2>
-      <button class="x" id="closeSheet" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      <h2 id="sheetTitle" data-t="sheetTitle">Твій горизонт</h2>
+      <button class="x" id="closeSheet" data-ta="close" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
     <ul class="list" id="list"></ul>
   </div>
@@ -266,31 +267,88 @@ dialog::backdrop{background:rgba(10,12,14,.45);backdrop-filter:blur(4px);-webkit
 <script>
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LANG = document.documentElement.lang === 'en' ? 'en' : 'uk';
+
+/* ---------- i18n: Ukrainian is the default, English via the EN/UA toggle ---------- */
+const plural = new Intl.PluralRules(LANG);
+const T = {
+  uk: {
+    title: 'Horizon', desc: 'Horizon: гортай молодіжні активності Півночі та Балтії.',
+    langCode: 'EN', lang: 'Switch to English', theme: 'Перемкнути світлу чи темну тему',
+    hero: 'Знайди свою <em>справу</em> на цей тиждень.',
+    lede: 'Обери країну. Гортай молодіжні активності поруч. Залишай ті, що запалюють.',
+    foot: 'Для 14–30 років. Поки що Північ і Балтія, згодом більше країн.',
+    regions: { north: 'Північ', baltic: 'Балтія' },
+    acts: n => `${n} ${{ one: 'активність', few: 'активності' }[plural.select(n)] || 'активностей'}`,
+    soonB: 'Далі', soonS: 'Нові країни',
+    srSwipe: 'Гортай активності', country: 'Змінити країну', saved: 'Збережені активності',
+    emptyH: 'Це весь горизонт.', emptyText: loc => `Усі активності ${loc} переглянуто. Глянь збережене або почни знову.`,
+    seeSaved: 'Збережене', restart: 'Почати знову',
+    undo: 'Скасувати останній свайп', no: 'Пропустити', yes: 'Зберегти',
+    age: 'Вік', stampYes: 'Хочу', stampNo: 'Пас',
+    sheetTitle: 'Твій горизонт', close: 'Закрити', remove: 'Прибрати',
+    none: 'Поки порожньо. Свайпни вправо те, що зачепить.',
+    milestones: { 1: 'Збережено на твій горизонт.', 3: 'Три вибори. Широкий горизонт.', 5: 'Пʼять! Тиждень наповнюється.', 8: 'Вісім збережено. Легенда.' },
+  },
+  en: {
+    title: 'Horizon', desc: 'Horizon: swipe through youth activities across the Nordics and Baltics.',
+    langCode: 'UA', lang: 'Перемкнути на українську', theme: 'Toggle light or dark theme',
+    hero: 'Find your <em>thing</em> for this week.',
+    lede: 'Pick a country. Swipe through youth activities nearby. Keep the ones that spark something.',
+    foot: 'For ages 14–30. The Nordics and Baltics for now, more countries later.',
+    regions: { north: 'Nordics', baltic: 'Baltics' },
+    acts: n => `${n} ${plural.select(n) === 'one' ? 'activity' : 'activities'}`,
+    soonB: 'Coming', soonS: 'More countries',
+    srSwipe: 'Browse activities', country: 'Change country', saved: 'Saved activities',
+    emptyH: 'That’s the whole horizon.', emptyText: loc => `You’ve seen every activity ${loc}. Check what you saved or start over.`,
+    seeSaved: 'Saved', restart: 'Start over',
+    undo: 'Undo last swipe', no: 'Skip', yes: 'Save',
+    age: 'Age', stampYes: 'Want', stampNo: 'Pass',
+    sheetTitle: 'Your horizon', close: 'Close', remove: 'Remove',
+    none: 'Nothing here yet. Swipe right on whatever catches your eye.',
+    milestones: { 1: 'Saved to your horizon.', 3: 'Three picks. A wide horizon.', 5: 'Five. Your week is filling up.', 8: 'Eight saved. Legendary.' },
+  },
+}[LANG];
+document.title = T.title;
+$('#desc').content = T.desc;
+document.querySelectorAll('[data-t]').forEach(el => { el.innerHTML = T[el.dataset.t]; });
+document.querySelectorAll('[data-ta]').forEach(el => el.setAttribute('aria-label', T[el.dataset.ta]));
+document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => {
+  try {
+    localStorage.setItem('horizon-lang', LANG === 'en' ? 'uk' : 'en');
+    sessionStorage.setItem('horizon-skip-intro', '1');
+    sessionStorage.setItem('horizon-screen', $('#pick').hidden ? 'swipe' : 'pick'); // після перезавантаження лишаємось на тому ж екрані
+  } catch {}
+  location.reload();
+}));
 
 /* ---------- data (add a country = add one entry) ---------- */
 const cross = (bg, c, inner) => `<svg viewBox="0 0 18 12"><rect width="18" height="12" fill="${bg}"/><path d="M5 0h3v12H5zM0 4.5h18v3H0z" fill="${c}"/>${inner ? `<path d="M5.75 0h1.5v12h-1.5zM0 5.25h18v1.5H0z" fill="${inner}"/>` : ''}</svg>`;
 const stripes = (cols, w = [1, 1, 1]) => { let y = 0; const t = w.reduce((a, b) => a + b); return `<svg viewBox="0 0 18 12" preserveAspectRatio="none">${cols.map((c, i) => { const h = 12 * w[i] / t, r = `<rect y="${y}" width="18" height="${h + .01}" fill="${c}"/>`; y += h; return r; }).join('')}</svg>`; };
 
-const REGIONS = ['Північ', 'Балтія'];
+const REGIONS = ['north', 'baltic'];
 const COUNTRIES = {
-  FI: { name: 'Фінляндія', loc: 'у Фінляндії', region: 'Північ', cities: ['Гельсінкі', 'Тампере', 'Турку', 'Оулу'], flag: cross('#FFFFFF', '#002F6C') },
-  SE: { name: 'Швеція', loc: 'у Швеції', region: 'Північ', cities: ['Стокгольм', 'Гетеборг', 'Мальме', 'Умео'], flag: cross('#006AA7', '#FECC02') },
-  NO: { name: 'Норвегія', loc: 'у Норвегії', region: 'Північ', cities: ['Осло', 'Берген', 'Тронгейм', 'Тромсе'], flag: cross('#BA0C2F', '#FFFFFF', '#00205B') },
-  DK: { name: 'Данія', loc: 'у Данії', region: 'Північ', cities: ['Копенгаген', 'Орхус', 'Оденсе'], flag: cross('#C8102E', '#FFFFFF') },
-  IS: { name: 'Ісландія', loc: 'в Ісландії', region: 'Північ', cities: ['Рейкʼявік', 'Акурейрі'], flag: cross('#02529C', '#FFFFFF', '#DC1E35') },
-  EE: { name: 'Естонія', loc: 'в Естонії', region: 'Балтія', cities: ['Таллінн', 'Тарту'], flag: stripes(['#0072CE', '#000000', '#FFFFFF']) },
-  LV: { name: 'Латвія', loc: 'у Латвії', region: 'Балтія', cities: ['Рига', 'Лієпая'], flag: stripes(['#9E3039', '#FFFFFF', '#9E3039'], [2, 1, 2]) },
-  LT: { name: 'Литва', loc: 'у Литві', region: 'Балтія', cities: ['Вільнюс', 'Каунас', 'Клайпеда'], flag: stripes(['#FDB913', '#006A44', '#C1272D']) },
+  FI: { en: ['Finland', 'in Finland', ['Helsinki', 'Tampere', 'Turku', 'Oulu']], name: 'Фінляндія', loc: 'у Фінляндії', region: 'north', cities: ['Гельсінкі', 'Тампере', 'Турку', 'Оулу'], flag: cross('#FFFFFF', '#002F6C') },
+  SE: { en: ['Sweden', 'in Sweden', ['Stockholm', 'Gothenburg', 'Malmö', 'Umeå']], name: 'Швеція', loc: 'у Швеції', region: 'north', cities: ['Стокгольм', 'Гетеборг', 'Мальме', 'Умео'], flag: cross('#006AA7', '#FECC02') },
+  NO: { en: ['Norway', 'in Norway', ['Oslo', 'Bergen', 'Trondheim', 'Tromsø']], name: 'Норвегія', loc: 'у Норвегії', region: 'north', cities: ['Осло', 'Берген', 'Тронгейм', 'Тромсе'], flag: cross('#BA0C2F', '#FFFFFF', '#00205B') },
+  DK: { en: ['Denmark', 'in Denmark', ['Copenhagen', 'Aarhus', 'Odense']], name: 'Данія', loc: 'у Данії', region: 'north', cities: ['Копенгаген', 'Орхус', 'Оденсе'], flag: cross('#C8102E', '#FFFFFF') },
+  IS: { en: ['Iceland', 'in Iceland', ['Reykjavík', 'Akureyri']], name: 'Ісландія', loc: 'в Ісландії', region: 'north', cities: ['Рейкʼявік', 'Акурейрі'], flag: cross('#02529C', '#FFFFFF', '#DC1E35') },
+  EE: { en: ['Estonia', 'in Estonia', ['Tallinn', 'Tartu']], name: 'Естонія', loc: 'в Естонії', region: 'baltic', cities: ['Таллінн', 'Тарту'], flag: stripes(['#0072CE', '#000000', '#FFFFFF']) },
+  LV: { en: ['Latvia', 'in Latvia', ['Riga', 'Liepāja']], name: 'Латвія', loc: 'у Латвії', region: 'baltic', cities: ['Рига', 'Лієпая'], flag: stripes(['#9E3039', '#FFFFFF', '#9E3039'], [2, 1, 2]) },
+  LT: { en: ['Lithuania', 'in Lithuania', ['Vilnius', 'Kaunas', 'Klaipėda']], name: 'Литва', loc: 'у Литві', region: 'baltic', cities: ['Вільнюс', 'Каунас', 'Клайпеда'], flag: stripes(['#FDB913', '#006A44', '#C1272D']) },
 };
+if (LANG === 'en') for (const c of Object.values(COUNTRIES)) [c.name, c.loc, c.cities] = c.en;
 
 const CATS = {
   outdoors: ['Природа', '#4E7646'], climate: ['Клімат', '#23596A'], tech: ['Технології', '#2B3A44'],
   art: ['Мистецтво', '#B4613A'], music: ['Музика', '#6E5A86'], volunteer: ['Волонтерство', '#C8344A'],
   exchange: ['Обмін', '#C98A26'], sport: ['Спорт', '#3B4F8C'], culture: ['Культура', '#8C4A5B'], social: ['Знайомства', '#5E8C84'],
 };
+if (LANG === 'en') Object.entries({ outdoors: 'Outdoors', climate: 'Climate', tech: 'Tech', art: 'Art', music: 'Music', volunteer: 'Volunteering',
+  exchange: 'Exchange', sport: 'Sport', culture: 'Culture', social: 'Meet people' }).forEach(([k, v]) => { CATS[k][0] = v; });
 
 const FREE = 'Безкоштовно';
-const ACTS = [
+const ACTS_UK = [
   ['exchange', 'Молодіжний обмін: медіаграмотність', 'Вісім днів з учасниками з шести країн: розбираємо, як працює дезінформація, і разом створюємо кампанію для соцмереж. Дорогу й проживання покриває програма.', ['Обмін', '8 днів', 'Фінансується'], '18–30', FREE],
   ['climate', 'Молодіжна кліматична асамблея', 'Готуй реальні пропозиції разом із депутатами міської ради. Твої ідеї йдуть на офіційний порядок денний, а не в шухляду.', ['Громадське', 'Воркшоп', 'Перекус'], '15–25', FREE],
   ['tech', 'Civic-tech хакатон: {city}', 'За 48 годин командами створюємо прототипи цифрових сервісів на запит міста. Найсильніші проєкти отримують менторство й пілот.', ['Код', 'Команди', '48 годин'], '16–29', FREE],
@@ -304,8 +362,24 @@ const ACTS = [
   ['tech', 'Стажування в продуктовій ІТ-команді', 'Три місяці реальних задач у продуктовій команді, наставник і рекомендація після завершення. Для студентів і випускників.', ['Стажування', '3 місяці', 'Зі стипендією'], '18–29', 'Стипендія'],
   ['culture', 'Мовний інтенсив для новоприбулих', 'Десять тижнів місцевої мови з викладачами: розмовні клуби, лексика для навчання й роботи, підготовка до іспиту A2.', ['Мова', '10 тижнів', 'Вечорами'], '15–29', FREE],
 ];
+// same order/index as ACTS_UK: [title, blurb, tags, price]
+const ACTS_EN = [
+  ['Youth exchange: media literacy', 'Eight days with participants from six countries: we unpack how disinformation works and build a social media campaign together. The programme covers travel and accommodation.', ['Exchange', '8 days', 'Funded'], 'Free'],
+  ['Youth climate assembly', 'Draft real proposals together with city council members. Your ideas go on the official agenda, not into a drawer.', ['Civic', 'Workshop', 'Snacks'], 'Free'],
+  ['Civic-tech hackathon: {city}', 'In 48 hours, teams prototype digital services the city has asked for. The strongest projects get mentoring and a pilot.', ['Code', 'Teams', '48 hours'], 'Free'],
+  ['Volunteer at a newcomer centre', 'Help teens who have just moved here with school, language and their first steps in the city. Volunteers get training to start.', ['Volunteering', 'Weekly', 'Training'], 'Free'],
+  ['Mentoring for newcomers', 'Six months paired with a local peer: weekly meetups and help with studies, work and language.', ['Mentoring', '6 months', 'Online & in person'], 'Free'],
+  ['City youth council: open call', 'The council has its own budget and a say in youth policy. Apply to represent your district.', ['Civic', '1 year', 'Selection'], 'Free'],
+  ['Summer camp counsellor training', 'A week of training: leading a group, water safety, first aid. Afterwards, a paid placement over the summer.', ['Camp', '7 days', 'Certificate'], '€60'],
+  ['Assistant coach school', 'Six sessions on coaching methods, safety and working with kids, then practice at a youth sports club.', ['Sport', '6 sessions', 'Certificate'], 'Free'],
+  ['Documentary photo lab', 'Three months on your own photo story about your community, alongside professional photographers. It ends with an exhibition.', ['Photo', '3 months', 'Exhibition'], 'Free'],
+  ['Youth recording studio', 'Free access to a studio and a mentor: record your first demo, learn mixing and how to work with mics.', ['Music', 'Weekly', 'Gear provided'], 'Free'],
+  ['Internship in a product tech team', 'Three months of real tasks in a product team, a mentor and a reference at the end. For students and recent graduates.', ['Internship', '3 months', 'Stipend'], 'Stipend'],
+  ['Language intensive for newcomers', 'Ten weeks of the local language with teachers: conversation clubs, vocabulary for study and work, A2 exam prep.', ['Language', '10 weeks', 'Evenings'], 'Free'],
+];
+const ACTS = LANG === 'en' ? ACTS_UK.map(([cat, , , , age], i) => { const [t, b, tg, pr] = ACTS_EN[i]; return [cat, t, b, tg, age, pr]; }) : ACTS_UK;
 
-const fmt = new Intl.DateTimeFormat('uk-UA', { weekday: 'short', day: 'numeric', month: 'short' });
+const fmt = new Intl.DateTimeFormat(LANG === 'en' ? 'en-GB' : 'uk-UA', { weekday: 'short', day: 'numeric', month: 'short' });
 function buildDeck(code) {
   const c = COUNTRIES[code], seed = [...code].reduce((a, ch) => a + ch.charCodeAt(0), 0);
   let day = 0;
@@ -313,8 +387,9 @@ function buildDeck(code) {
     const act = (seed + n * 5) % ACTS.length, [cat, title, blurb, tags, age, price] = ACTS[act];
     const city = c.cities[n % c.cities.length];
     day += 1 + (seed + n) % 3;
+    const ts = Date.now() + day * 864e5;
     return { id: `${code}-${n}`, act, catLabel: CATS[cat][0], cat, city, blurb, tags, age, price,
-      title: title.replace('{city}', city), date: fmt.format(new Date(Date.now() + day * 864e5)) };
+      title: title.replace('{city}', city), date: fmt.format(ts), ts };
   });
 }
 
@@ -324,6 +399,11 @@ let store = {};
 try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
 let country = COUNTRIES[store.country] ? store.country : null;
 let saved = Array.isArray(store.saved) ? store.saved.filter(s => s && CATS[s.cat]) : [];
+// saved items keep the language they were saved in; re-resolve text by id (= country + slot) so the list follows the current language
+saved = saved.map(s => {
+  const code = String(s.id).split('-')[0], f = COUNTRIES[code] && buildDeck(code).find(it => it.id === s.id);
+  return f && f.act === s.act ? { ...f, ts: s.ts, date: s.ts ? fmt.format(s.ts) : s.date } : s;
+});
 let items = [], idx = 0, past = [], busy = false;
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ country, saved })); } catch {} };
 
@@ -338,12 +418,12 @@ const swap = fn => {
 function renderPicker() {
   let i = 0;
   $('#groups').innerHTML = REGIONS.map(region => `
-    <section class="group"><h2>${region}</h2><div class="grid">
+    <section class="group"><h2>${T.regions[region]}</h2><div class="grid">
       ${Object.entries(COUNTRIES).filter(([, c]) => c.region === region).map(([code, c]) => `
         <button class="tile" data-code="${code}" style="--i:${i++}" aria-current="${code === country}">
-          <span class="flag">${c.flag}</span><span><b>${c.name}</b><small>8 активностей</small></span>
+          <span class="flag">${c.flag}</span><span><b>${c.name}</b><small>${T.acts(8)}</small></span>
         </button>`).join('')}
-      ${region === REGIONS[REGIONS.length - 1] ? `<div class="tile soon" style="--i:${i++}"><span class="flag"></span><span><b>Далі</b><small>Нові країни</small></span></div>` : ''}
+      ${region === REGIONS[REGIONS.length - 1] ? `<div class="tile soon" style="--i:${i++}"><span class="flag"></span><span><b>${T.soonB}</b><small>${T.soonS}</small></span></div>` : ''}
     </div></section>`).join('');
 }
 $('#groups').addEventListener('click', e => {
@@ -402,11 +482,11 @@ function makeCard(it) {
     <div class="art" style="--c:${color}">${art(it.id)}<span class="pill">${label}</span><span class="pill when">${it.date}</span></div>
     <div class="body">
       <h3>${it.title}</h3>
-      <p class="meta"><span>${pin}${it.city}</span><span>Вік ${it.age}</span><span>${it.price}</span></p>
+      <p class="meta"><span>${pin}${it.city}</span><span>${T.age} ${it.age}</span><span>${it.price}</span></p>
       <p class="blurb">${it.blurb}</p>
       <ul class="tags">${it.tags.map(t => `<li>${t}</li>`).join('')}</ul>
     </div>
-    <span class="stamp yes" aria-hidden="true">Хочу</span><span class="stamp no" aria-hidden="true">Пас</span>`;
+    <span class="stamp yes" aria-hidden="true">${T.stampYes}</span><span class="stamp no" aria-hidden="true">${T.stampNo}</span>`;
   drag(el);
   return el;
 }
@@ -423,7 +503,7 @@ function render(enter = true) {
   });
   const done = idx >= items.length;
   $('#empty').hidden = !done;
-  if (done) $('#emptyText').textContent = `Усі активності ${COUNTRIES[country].loc} переглянуто. Глянь збережене або почни знову.`;
+  if (done) $('#emptyText').textContent = T.emptyText(COUNTRIES[country].loc);
   $('#bar').style.setProperty('--v', items.length ? idx / items.length : 1);
   $('#pos').textContent = `${Math.min(idx + (done ? 0 : 1), items.length)} / ${items.length}`;
   $('#undo').disabled = !past.length;
@@ -510,7 +590,7 @@ function undo() {
 }
 
 /* ---------- delight ---------- */
-const MILESTONES = { 1: 'Збережено на твій горизонт.', 3: 'Три вибори. Широкий горизонт.', 5: 'Пʼять! Тиждень наповнюється.', 8: 'Вісім збережено. Легенда.' };
+const MILESTONES = T.milestones;
 let toastT;
 function toast(msg) {
   const t = $('#toast');
@@ -545,8 +625,8 @@ function renderSaved() {
   $('#list').innerHTML = saved.length
     ? saved.map((it, i) => `<li style="--i:${i}"><span class="dot" style="--c:${CATS[it.cat][1]}"></span>
         <span><b>${it.title}</b><small>${it.city} · ${it.date}</small></span>
-        <button class="x" data-id="${it.id}" aria-label="Прибрати: ${it.title}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>`).join('')
-    : '<li class="none">Поки порожньо. Свайпни вправо те, що зачепить.</li>';
+        <button class="x" data-id="${it.id}" aria-label="${T.remove}: ${it.title}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>`).join('')
+    : `<li class="none">${T.none}</li>`;
 }
 function openSheet() { renderSaved(); sheet.showModal(); }
 $('#savedBtn').onclick = openSheet;
@@ -574,7 +654,8 @@ addEventListener('keydown', e => {
   e.preventDefault();
 });
 
-country ? openCountry(country) : showPicker();
+let back = null; try { back = sessionStorage.getItem('horizon-screen'); sessionStorage.removeItem('horizon-screen'); } catch {}
+country && back !== 'pick' ? openCountry(country) : showPicker();
 window.HORIZON = {
   itemById: id => items.find(it => it.id === id) || saved.find(it => it.id === id),
   decide: dir => decide(dir),

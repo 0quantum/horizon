@@ -41,7 +41,11 @@
   document.head.append(Object.assign(document.createElement('style'), { textContent: css }));
 
   const SPRING = 'cubic-bezier(.34,1.56,.64,1)', OUT = 'cubic-bezier(.22,1,.36,1)';
-  const word = n => { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'активність' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'активності' : 'активностей'; };
+  const LANG = document.documentElement.lang === 'en' ? 'en' : 'uk';
+  const T = LANG === 'en'
+    ? { looking: 'Looking for activities', found: 'found', none: 'nothing new yet', polaris: 'Polaris', skip: 'Tap to skip' }
+    : { looking: 'Шукаємо активності', found: 'знайдено', none: 'нових немає', polaris: 'Полярна', skip: 'Торкнись, щоб пропустити' };
+  const word = n => { if (LANG === 'en') return n === 1 ? 'activity' : 'activities'; const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? 'активність' : a >= 2 && a <= 4 && (b < 12 || b > 14) ? 'активності' : 'активностей'; };
   const anim = (el, kf, duration, easing = OUT, delay = 0) => el.animate(kf, { duration, easing, delay, fill: 'backwards' });
   // мініатюра як логотип: біле сонце на лінії горизонту
   const ART = '<svg viewBox="0 0 104 140" aria-hidden="true"><rect y="92" width="104" height="48" fill="#000" fill-opacity=".18"/><path d="M26 92a26 26 0 0 1 52 0z" fill="#fff" fill-opacity=".92"/><rect y="91" width="104" height="2" fill="#fff" fill-opacity=".6"/><rect x="34" y="104" width="36" height="2" rx="1" fill="#fff" fill-opacity=".3"/><rect x="42" y="114" width="20" height="2" rx="1" fill="#fff" fill-opacity=".3"/></svg>';
@@ -57,7 +61,7 @@
       ${STARS.slice(0, 7).map(([x, y]) => `<circle class="halo" cx="${x}" cy="${y}" r="7"/><circle class="st" cx="${x}" cy="${y}" r="2.4"/>`).join('')}
       <g class="pol"><circle class="halo" cx="${px}" cy="${py}" r="9" style="fill:var(--lingon)"/>
         <g class="st"><path d="M${px - 8} ${py}h16M${px} ${py - 8}v16" stroke-width="1.2" stroke-linecap="round"/><circle cx="${px}" cy="${py}" r="3.4"/></g>
-        <text x="${px - 9}" y="${py + 3.5}" text-anchor="end">Полярна</text></g></svg>`;
+        <text x="${px - 9}" y="${py + 3.5}" text-anchor="end">${T.polaris}</text></g></svg>`;
   };
 
   window.horizonLoading = ({ country, items, from }, done) => {
@@ -74,12 +78,12 @@
     ld.innerHTML = `<div class="hl-bg"></div>
       <span class="flag hl-flag">${country.flag}</span>
       <p class="hl-name">${country.name}</p>
-      <p class="hl-sub">Шукаємо активності ${country.loc}</p>
+      <p class="hl-sub">${T.looking} ${country.loc}</p>
       <div class="hl-pile" aria-hidden="true"></div>
       ${sky()}
       <p class="hl-tally"><span class="hl-n">0</span><span class="hl-l">${word(0)}</span></p>
       <p class="hl-tick" aria-hidden="true"><b></b></p>
-      <p class="hl-skip" aria-hidden="true">Торкнись, щоб пропустити</p>`;
+      <p class="hl-skip" aria-hidden="true">${T.skip}</p>`;
     document.body.append(ld);
     const $ = s => ld.querySelector(s), flag = $('.hl-flag'), pile = $('.hl-pile'), num = $('.hl-n'), lbl = $('.hl-l'), tick = $('.hl-tick'), tickB = $('.hl-tick b'), svg = $('.hl-sky');
     const rest = [...ld.children].slice(2);
@@ -133,7 +137,7 @@
     // 4. фінал: акцентний підсумок, пауза, вихід
     at(t + 140, () => {
       ld.classList.add('found');
-      lbl.textContent = n ? `${word(n)} знайдено` : 'нових немає';
+      lbl.textContent = n ? `${word(n)} ${T.found}` : T.none;
       anim(num, [{ transform: 'scale(1.32)' }, { transform: 'none' }], 420, SPRING);
       buzz(16);
     });
