@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ECEFEE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101315" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Horizon: гортай молодіжні активності Півночі та Балтії.">
+<title>Horizon</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M5 17a8 8 0 0 1 16 0z' fill='%23E3A03A'/%3E%3Crect x='2' y='17' width='22' height='2.4' rx='1.2' fill='%2323596A'/%3E%3C/svg%3E">
+<style>
+:root{
+  /* layout: one centered phone column; deck fills the middle, thumb controls at the bottom */
+  --paper:#ECEFEE; --surface:#FFFFFF; --ink:#15191C; --ink-2:#565D63; --ink-3:#8E959B;
+  --line:rgba(21,25,28,.09); --on-ink:#FFFFFF; --chip:rgba(255,255,255,.94); --chip-fg:#15191C;
+  --lingon:#C8344A; --fjord:#23596A; --moss:#4E7646; --cloud:#E3A03A; --heather:#6E5A86;
+  --night:#0E1B24; --deep:#0A141B;
+  --r-lg:28px; --r-md:16px;
+  --shadow:0 1px 2px rgba(22,25,29,.06),0 10px 28px -10px rgba(22,25,29,.18),0 28px 56px -28px rgba(22,25,29,.22);
+  --spring:cubic-bezier(.34,1.56,.64,1); --out:cubic-bezier(.22,1,.36,1); --expo:cubic-bezier(.16,1,.3,1);
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Inter,Roboto,sans-serif;
+  color:var(--ink); background:var(--paper); color-scheme:light;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#101315; --surface:#1A1E21; --ink:#ECEFEE; --ink-2:#A6ADB2; --ink-3:#6F777D; --line:rgba(236,239,238,.09); --on-ink:#101315; --lingon:#DB4A5E; --fjord:#3E8297; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -10px rgba(0,0,0,.6),0 28px 56px -28px rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#101315; --surface:#1A1E21; --ink:#ECEFEE; --ink-2:#A6ADB2; --ink-3:#6F777D; --line:rgba(236,239,238,.09); --on-ink:#101315; --lingon:#DB4A5E; --fjord:#3E8297; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -10px rgba(0,0,0,.6),0 28px 56px -28px rgba(0,0,0,.7); color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{min-height:100%;overflow-x:clip}
+body{background:var(--paper);overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--fjord);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.app{max-width:440px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
+.screen{display:flex;flex-direction:column;flex:1}
+
+/* ---------- intro: the horizon opens ---------- */
+.intro{position:fixed;inset:0;z-index:100;cursor:pointer;color:#fff}
+.intro .sky,.intro .sea{position:absolute;left:0;right:0;height:50%;overflow:hidden;transition:transform .9s cubic-bezier(.7,0,.2,1)}
+.intro .sky{top:0;background:var(--night)}
+.intro .sky::before{content:"";position:absolute;inset:0;opacity:0;
+  background:linear-gradient(to top,#F2A65A 0%,#D9645E 22%,#8E4A66 48%,#2E3F5E 78%,var(--night) 100%);
+  animation:fade 1.2s .45s ease-out forwards}
+.intro .sun{position:absolute;left:50%;bottom:0;width:128px;height:128px;border-radius:50%;
+  background:radial-gradient(circle at 50% 40%,#FFE0A3,#F5B85C 60%,#E3A03A);
+  box-shadow:0 0 60px 18px rgba(245,184,92,.45),0 0 160px 60px rgba(217,100,94,.25);
+  transform:translate(-50%,100%);animation:rise-sun 1.3s .35s var(--expo) forwards}
+.intro .sea{bottom:0;background:var(--deep)}
+.intro .glow{position:absolute;left:50%;top:0;width:240px;height:70px;border-radius:50%;transform:translate(-50%,-50%) scaleX(.2);
+  background:radial-gradient(closest-side,rgba(245,184,92,.55),transparent);opacity:0;animation:glow 1.2s .6s var(--expo) forwards}
+.intro .streak{position:absolute;left:50%;height:2px;border-radius:1px;background:rgba(245,184,92,.35);transform:translateX(-50%) scaleX(0);
+  animation:streak 1s var(--expo) forwards}
+.intro .streak:nth-of-type(2){top:20px;width:90px;animation-delay:.8s}
+.intro .streak:nth-of-type(3){top:34px;width:56px;animation-delay:.9s}
+.intro .streak:nth-of-type(4){top:46px;width:28px;animation-delay:1s}
+.intro .word{position:absolute;left:0;right:0;top:calc(50% + 72px);text-align:center;transition:transform .9s cubic-bezier(.7,0,.2,1),opacity .4s}
+.intro .word b{display:block;font-size:30px;font-weight:700;letter-spacing:.6em;padding-left:.6em;opacity:0;animation:word 1.1s .85s var(--expo) forwards}
+.intro .word small{display:block;margin-top:12px;font-size:13px;color:rgba(255,255,255,.72);opacity:0;animation:fade .8s 1.2s ease-out forwards}
+.intro .line{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:linear-gradient(90deg,transparent,#FFE0A3 30%,#fff 50%,#FFE0A3 70%,transparent);
+  transform:scaleX(0);animation:draw .8s var(--expo) forwards;transition:opacity .5s}
+.intro.out .sky{transform:translateY(-100%)}
+.intro.out .sea,.intro.out .word{transform:translateY(100vh)}
+.intro.out .line{opacity:0}
+.intro.out{pointer-events:none}
+@keyframes draw{to{transform:scaleX(1)}}
+@keyframes rise-sun{to{transform:translate(-50%,50%)}}
+@keyframes glow{to{opacity:1;transform:translate(-50%,-50%) scaleX(1)}}
+@keyframes streak{to{transform:translateX(-50%) scaleX(1)}}
+@keyframes word{from{opacity:0;letter-spacing:1.1em;padding-left:1.1em;filter:blur(6px)}to{opacity:1;letter-spacing:.42em;padding-left:.42em;filter:blur(0)}}
+@keyframes fade{to{opacity:1}}
+
+/* brand */
+.brand{display:flex;align-items:center;gap:8px;font-weight:650;font-size:17px;letter-spacing:-.02em}
+.brand svg{width:26px;height:26px;color:var(--fjord)}
+
+/* picker */
+.hero{margin:40px 0 8px}
+.hero h1{font-size:clamp(34px,9.5vw,44px);line-height:1.04;letter-spacing:-.04em;font-weight:700;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--lingon)}
+.hero p{color:var(--ink-2);font-size:17px;line-height:1.45;margin-top:14px;max-width:34ch}
+.group h2{font-size:13px;font-weight:600;color:var(--ink-3);text-transform:uppercase;letter-spacing:.07em;margin:30px 0 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;align-items:center;gap:12px;padding:14px;border-radius:var(--r-md);background:var(--surface);min-width:0;
+  box-shadow:0 0 0 1px var(--line);text-align:left;position:relative;
+  transition:transform .45s var(--spring),box-shadow .25s;animation:rise .6s var(--out) backwards;animation-delay:calc(var(--i)*45ms)}
+.tile:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--line),0 10px 24px -12px rgba(22,25,29,.3)}
+.tile:active{transform:scale(.96);transition-duration:.15s}
+.tile b{display:block;font-weight:600;font-size:15px;letter-spacing:-.01em}
+.tile small{color:var(--ink-3);font-size:13px}
+.tile[aria-current="true"]::after{content:"";position:absolute;top:10px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--lingon)}
+.tile.soon{box-shadow:0 0 0 1px var(--line) inset;background:transparent;cursor:default;color:var(--ink-3)}
+.tile.soon:hover,.tile.soon:active{transform:none;box-shadow:0 0 0 1px var(--line) inset}
+.tile.soon .flag{background:var(--line);box-shadow:none}
+.flag{width:28px;height:20px;border-radius:5px;overflow:hidden;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.flag svg{display:block;width:100%;height:100%}
+.foot{margin-top:auto;padding-top:32px;color:var(--ink-3);font-size:13px;line-height:1.5}
+.foot a{color:inherit}
+
+/* swipe header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 9px;border-radius:999px;background:var(--surface);
+  box-shadow:0 0 0 1px var(--line);font-weight:600;font-size:14px;transition:transform .35s var(--spring)}
+.chip:active{transform:scale(.95)}
+.chip .flag{width:22px;height:16px;border-radius:4px}
+.chip svg.chev{width:12px;height:12px;color:var(--ink-3)}
+.saved-btn{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface);box-shadow:0 0 0 1px var(--line);transition:transform .35s var(--spring)}
+.saved-btn:active{transform:scale(.92)}
+.saved-btn svg{width:18px;height:18px;color:var(--lingon)}
+.count{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ink);color:var(--on-ink);
+  font-size:11px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.count:empty{display:none}
+.bump{animation:bump .55s var(--spring)}
+@keyframes bump{35%{transform:scale(1.45)}}
+.meter{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--ink-3);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{flex:1;height:3px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(var(--v,0));transition:transform .6s var(--out)}
+
+/* deck */
+.deck{position:relative;flex:1;margin:18px 0 22px;min-height:460px}
+.deal{animation:rise .6s var(--out) backwards}
+.card{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--surface);border-radius:var(--r-lg);box-shadow:var(--shadow);
+  overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;will-change:transform;
+  --e:calc(var(--d) - var(--p,0));
+  transform:translate3d(0,calc(var(--e) * 22px),0) scale(calc(1 - var(--e) * .05));
+  opacity:calc(1.6 - var(--e) * .6);
+  transition:transform .55s var(--out),opacity .4s}
+.card:not(.is-top){pointer-events:none}
+.card.grab{cursor:grabbing}
+.card.enter{animation:appear .45s var(--out) backwards}
+@keyframes appear{from{opacity:0}}
+.art{position:relative;flex:1 1 auto;min-height:170px;background:var(--c);overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art circle{transform-box:fill-box;transform-origin:center}
+.card.is-top .art circle.b{animation:float 7s ease-in-out infinite alternate;animation-delay:var(--dl)}
+@keyframes float{to{transform:translate(var(--fx),var(--fy))}}
+.pill{position:absolute;top:16px;left:16px;padding:6px 10px;border-radius:999px;background:var(--chip);color:var(--chip-fg);
+  font-size:12px;font-weight:600;letter-spacing:.01em}
+.pill.when{left:auto;right:16px;font-variant-numeric:tabular-nums}
+.body{padding:20px 22px 22px}
+.body h3{font-size:24px;line-height:1.1;letter-spacing:-.025em;font-weight:700;text-wrap:balance;hyphens:auto}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:8px;color:var(--ink-2);font-size:14px}
+.meta span{display:inline-flex;align-items:center;gap:4px}
+.meta svg{width:14px;height:14px;color:var(--ink-3)}
+.blurb{margin-top:10px;color:var(--ink-2);font-size:15px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;list-style:none}
+.tags li{font-size:12px;font-weight:500;padding:5px 9px;border-radius:8px;background:var(--paper);color:var(--ink-2)}
+.stamp{position:absolute;top:60px;padding:4px 12px;border:3px solid;border-radius:12px;background:var(--chip);
+  font-weight:800;font-size:24px;letter-spacing:.02em;text-transform:uppercase;pointer-events:none;transition:opacity .2s,transform .2s}
+.stamp.yes{left:20px;color:var(--moss);opacity:var(--yes,0);transform:rotate(-12deg) scale(calc(.75 + var(--yes,0) * .25))}
+.stamp.no{right:20px;color:var(--lingon);opacity:var(--no,0);transform:rotate(12deg) scale(calc(.75 + var(--no,0) * .25))}
+.card.grab .stamp{transition:none}
+
+/* empty */
+.empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;animation:rise .6s var(--out) backwards}
+.dawn{position:relative;width:132px;height:72px;margin-bottom:24px;overflow:hidden}
+.dawn i{position:absolute;left:50%;bottom:0;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:var(--cloud);transform:translateY(50%);animation:bob 3.2s ease-in-out infinite alternate}
+.dawn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--fjord)}
+@keyframes bob{from{transform:translateY(62%)}to{transform:translateY(40%)}}
+.empty h3{font-size:26px;letter-spacing:-.03em;line-height:1.1}
+.empty p{color:var(--ink-2);margin-top:10px;line-height:1.45;max-width:30ch}
+.row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+.cta,.ghost{height:46px;padding:0 20px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .35s var(--spring)}
+.cta{background:var(--ink);color:var(--on-ink)}
+.ghost{background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.cta:active,.ghost:active{transform:scale(.95)}
+
+/* controls */
+.controls{display:flex;justify-content:center;align-items:center;gap:20px}
+.btn{display:grid;place-items:center;border-radius:50%;background:var(--surface);position:relative;
+  box-shadow:0 0 0 1px var(--line),0 8px 18px -8px rgba(22,25,29,.25);transition:transform .4s var(--spring),opacity .2s}
+.btn svg{width:26px;height:26px}
+.btn.sm{width:48px;height:48px;color:var(--ink-2)}
+.btn.sm svg{width:20px;height:20px}
+.btn.lg{width:70px;height:70px}
+.btn.no{transform:scale(calc(1 + var(--no,0) * .14))}
+.btn.yes{background:var(--lingon);color:#fff;transform:scale(calc(1 + var(--yes,0) * .14))}
+.btn.btn:active{transform:scale(.88);transition-duration:.12s}
+.btn:disabled{opacity:.35;cursor:default}
+.btn.btn:disabled:active{transform:none}
+.btn.yes::after{content:"";position:absolute;inset:0;border-radius:50%;opacity:0}
+.btn.yes.ring::after{animation:ring .7s var(--out)}
+@keyframes ring{0%{opacity:.6;box-shadow:0 0 0 0 var(--lingon)}100%{opacity:0;box-shadow:0 0 0 18px var(--lingon)}}
+.spark{position:fixed;border-radius:50%;pointer-events:none;z-index:60}
+
+/* toast */
+.toast{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top,0px));z-index:50;transform:translate(-50%,-160%);max-width:calc(100% - 32px);
+  background:var(--ink);color:var(--on-ink);padding:10px 16px;border-radius:999px;font-size:14px;font-weight:500;text-align:center;
+  pointer-events:none;opacity:0;transition:transform .55s var(--spring),opacity .3s}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+/* saved sheet */
+dialog{border:0;padding:0;width:min(440px,calc(100% - 20px));max-height:78dvh;margin:auto auto max(10px,env(safe-area-inset-bottom,0px));
+  border-radius:26px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+dialog[open]{animation:sheet .5s var(--out)}
+dialog::backdrop{background:rgba(10,12,14,.45);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+@keyframes sheet{from{transform:translateY(48px);opacity:0}}
+.sheet{padding:10px 20px 20px}
+.grabber{width:36px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center}
+.sheet-head h2{font-size:20px;letter-spacing:-.02em}
+.x{width:32px;height:32px;border-radius:50%;background:var(--paper);display:grid;place-items:center}
+.x svg{width:14px;height:14px}
+.list{list-style:none;padding:0;margin-top:12px}
+.list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);animation:rise .45s var(--out) backwards;animation-delay:calc(var(--i)*35ms)}
+.list li:first-child{border-top:0}
+.list li > span:nth-child(2){min-width:0}
+.dot{width:40px;height:40px;border-radius:12px;background:var(--c);flex:none}
+.list b{display:block;font-size:15px;font-weight:600;letter-spacing:-.01em}
+.list small{color:var(--ink-3);font-size:13px}
+.list .x{margin-left:auto;flex:none}
+.none{color:var(--ink-2);padding:24px 0 8px;text-align:center;justify-content:center}
+
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="sky"><div class="sun"></div></div>
+  <div class="sea"><div class="glow"></div><i class="streak"></i><i class="streak"></i><i class="streak"></i></div>
+  <div class="line"></div>
+  <div class="word"><b>HORIZON</b><small>молодіжні активності Півночі та Балтії</small></div>
+</div>
+
+<div class="app">
+
+  <section class="screen" id="pick" hidden>
+    <div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 17a8 8 0 0 1 16 0z" fill="#E3A03A"/><rect x="2" y="17" width="22" height="2.4" rx="1.2" fill="currentColor"/></svg>Horizon</div>
+    <div class="hero">
+      <h1>Знайди свою <em>справу</em> на цей тиждень.</h1>
+      <p>Обери країну. Гортай молодіжні активності поруч. Залишай ті, що запалюють.</p>
+    </div>
+    <div id="groups"></div>
+    <p class="foot">Для 14–30 років. Поки що Північ і Балтія, згодом більше країн.</p>
+  </section>
+
+  <section class="screen" id="swipe" hidden>
+    <h1 class="sr">Гортай активності</h1>
+    <div class="top">
+      <button class="chip" id="country" aria-label="Змінити країну"></button>
+      <button class="saved-btn" id="savedBtn" aria-label="Збережені активності">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.2 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.7 0 5.9 3.7 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+        <span class="count" id="count"></span>
+      </button>
+    </div>
+    <div class="meter"><div class="bar"><i id="bar"></i></div><span id="pos"></span></div>
+
+    <div class="deck" id="deck">
+      <div class="empty" id="empty" hidden>
+        <div class="dawn" aria-hidden="true"><i></i></div>
+        <h3>Це весь горизонт.</h3>
+        <p id="emptyText"></p>
+        <div class="row">
+          <button class="cta" id="seeSaved">Збережене</button>
+          <button class="ghost" id="restart">Почати знову</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn sm" id="undo" aria-label="Скасувати останній свайп" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>
+      </button>
+      <button class="btn lg no" id="no" aria-label="Пропустити">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <button class="btn lg yes" id="yes" aria-label="Зберегти">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.2 4.5 6.9 4.5c2 0 3.6 1.1 5.1 3 1.5-1.9 3.1-3 5.1-3 3.7 0 5.9 3.7 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>
+      </button>
+      <span class="btn sm" aria-hidden="true" style="visibility:hidden"></span>
+    </div>
+  </section>
+</div>
+
+<dialog id="sheet" aria-labelledby="sheetTitle">
+  <div class="sheet">
+    <div class="grabber"></div>
+    <div class="sheet-head">
+      <h2 id="sheetTitle">Твій горизонт</h2>
+      <button class="x" id="closeSheet" aria-label="Закрити"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <ul class="list" id="list"></ul>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- data (add a country = add one entry) ---------- */
+const cross = (bg, c, inner) => `<svg viewBox="0 0 18 12"><rect width="18" height="12" fill="${bg}"/><path d="M5 0h3v12H5zM0 4.5h18v3H0z" fill="${c}"/>${inner ? `<path d="M5.75 0h1.5v12h-1.5zM0 5.25h18v1.5H0z" fill="${inner}"/>` : ''}</svg>`;
+const stripes = (cols, w = [1, 1, 1]) => { let y = 0; const t = w.reduce((a, b) => a + b); return `<svg viewBox="0 0 18 12" preserveAspectRatio="none">${cols.map((c, i) => { const h = 12 * w[i] / t, r = `<rect y="${y}" width="18" height="${h + .01}" fill="${c}"/>`; y += h; return r; }).join('')}</svg>`; };
+
+const REGIONS = ['Північ', 'Балтія'];
+const COUNTRIES = {
+  FI: { name: 'Фінляндія', loc: 'у Фінляндії', region: 'Північ', cities: ['Гельсінкі', 'Тампере', 'Турку', 'Оулу'], flag: cross('#FFFFFF', '#002F6C') },
+  SE: { name: 'Швеція', loc: 'у Швеції', region: 'Північ', cities: ['Стокгольм', 'Гетеборг', 'Мальме', 'Умео'], flag: cross('#006AA7', '#FECC02') },
+  NO: { name: 'Норвегія', loc: 'у Норвегії', region: 'Північ', cities: ['Осло', 'Берген', 'Тронгейм', 'Тромсе'], flag: cross('#BA0C2F', '#FFFFFF', '#00205B') },
+  DK: { name: 'Данія', loc: 'у Данії', region: 'Північ', cities: ['Копенгаген', 'Орхус', 'Оденсе'], flag: cross('#C8102E', '#FFFFFF') },
+  IS: { name: 'Ісландія', loc: 'в Ісландії', region: 'Північ', cities: ['Рейкʼявік', 'Акурейрі'], flag: cross('#02529C', '#FFFFFF', '#DC1E35') },
+  EE: { name: 'Естонія', loc: 'в Естонії', region: 'Балтія', cities: ['Таллінн', 'Тарту'], flag: stripes(['#0072CE', '#000000', '#FFFFFF']) },
+  LV: { name: 'Латвія', loc: 'у Латвії', region: 'Балтія', cities: ['Рига', 'Лієпая'], flag: stripes(['#9E3039', '#FFFFFF', '#9E3039'], [2, 1, 2]) },
+  LT: { name: 'Литва', loc: 'у Литві', region: 'Балтія', cities: ['Вільнюс', 'Каунас', 'Клайпеда'], flag: stripes(['#FDB913', '#006A44', '#C1272D']) },
+};
+
+const CATS = {
+  outdoors: ['Природа', '#4E7646'], climate: ['Клімат', '#23596A'], tech: ['Технології', '#2B3A44'],
+  art: ['Мистецтво', '#B4613A'], music: ['Музика', '#6E5A86'], volunteer: ['Волонтерство', '#C8344A'],
+  exchange: ['Обмін', '#C98A26'], sport: ['Спорт', '#3B4F8C'], culture: ['Культура', '#8C4A5B'], social: ['Знайомства', '#5E8C84'],
+};
+
+const FREE = 'Безкоштовно';
+const ACTS = [
+  ['outdoors', 'Вікенд на каяках серед шхер', 'Два дні веслування між островами, ночівля на теплих скелях, сауна на заході сонця. Спорядження й гіди включені, візьми теплі шкарпетки.', ['Для новачків', 'З ночівлею', 'Спорядження є'], '16–24', '€20'],
+  ['climate', 'Молодіжна кліматична асамблея', 'Готуй реальні пропозиції разом із депутатами міської ради. Твої ідеї йдуть на офіційний порядок денний, а не в шухляду.', ['Громадське', 'Воркшоп', 'Перекус'], '15–25', FREE],
+  ['tech', 'Хак-вечір: {city}', 'Збудуй щось дивне за один вечір. Ментори, піца, жодних барʼєрів. Ще не програмуєш? Тим краще.', ['Код', 'Команди', 'Піца'], '15–22', FREE],
+  ['art', 'Команда муралу', 'Допоможи розписати 20-метрову стіну з місцевими художниками. Спершу день ескізів, потім день балончиків.', ['Мистецтво', '2 зустрічі', 'Надворі'], '16–26', FREE],
+  ['music', 'Хор для тих, хто не співає', 'Без прослуховувань і без осуду. Поп-пісні, великі гармонії, дуже гучно.', ['Музика', 'Щотижня', 'Без запису'], '15–29', FREE],
+  ['volunteer', 'Рятуємо їжу на велосипеді', 'Збирай надлишки з пекарень і розвози їх до громадських холодильників містом.', ['Волонтерство', 'Велосипед', '2 год'], '16–29', FREE],
+  ['exchange', 'Молодіжний обмін: 5 країн', 'Десять днів, пʼять країн, один спільний проєкт. Дорогу й проживання покрито.', ['Подорож', '10 днів', 'Фінансується'], '18–30', FREE],
+  ['sport', 'Нічний біг: {city}', '5 км під ліхтарями, будь-який темп вітається. Наприкінці гарячий шоколад, звісно.', ['Спорт', 'Щотижня', 'Усі рівні'], '16–29', FREE],
+  ['art', 'Майстерня зинів', 'Ріж, клей, ксерокопіюй, видавай. Додому підеш із власним надрукованим зином.', ['DIY', 'Друк', '3 год'], '14–24', '€5'],
+  ['outdoors', 'Лісова прогулянка по гриби', 'Дізнайся, які гриби стануть вечерею, а які заголовками новин. Веде місцевий рейнджер.', ['Природа', 'З гідом', 'Пів дня'], '14–26', FREE],
+  ['culture', 'Відкритий вечір дебатів', 'Обери сторону, а на півдорозі поміняйся. Гостри аргументи, позбувайся страху сцени.', ['Виступи', 'Знайомства', 'Вечір'], '15–25', FREE],
+  ['social', 'Вечір настільних ігор', 'Нове місто? Стіл незнайомців і стос настілок: найшвидший спосіб влитися.', ['Знайомства', 'Без запису', 'У приміщенні'], '16–29', '€3'],
+];
+
+const fmt = new Intl.DateTimeFormat('uk-UA', { weekday: 'short', day: 'numeric', month: 'short' });
+function buildDeck(code) {
+  const c = COUNTRIES[code], seed = [...code].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+  let day = 0;
+  return Array.from({ length: 8 }, (_, n) => {
+    const [cat, title, blurb, tags, age, price] = ACTS[(seed + n * 5) % ACTS.length];
+    const city = c.cities[n % c.cities.length];
+    day += 1 + (seed + n) % 3;
+    return { id: `${code}-${n}`, cat, city, blurb, tags, age, price,
+      title: title.replace('{city}', city), date: fmt.format(new Date(Date.now() + day * 864e5)) };
+  });
+}
+
+/* ---------- state ---------- */
+const KEY = 'horizon';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch {}
+let country = COUNTRIES[store.country] ? store.country : null;
+let saved = Array.isArray(store.saved) ? store.saved.filter(s => s && CATS[s.cat]) : [];
+let items = [], idx = 0, past = [], busy = false;
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify({ country, saved })); } catch {} };
+
+const deck = $('#deck'), app = $('.app');
+const swap = fn => {
+  if (!document.startViewTransition || reduce) return fn();
+  const t = document.startViewTransition(fn);
+  t.ready.catch(() => {}); t.finished.catch(() => {});
+};
+
+/* ---------- picker ---------- */
+function renderPicker() {
+  let i = 0;
+  $('#groups').innerHTML = REGIONS.map(region => `
+    <section class="group"><h2>${region}</h2><div class="grid">
+      ${Object.entries(COUNTRIES).filter(([, c]) => c.region === region).map(([code, c]) => `
+        <button class="tile" data-code="${code}" style="--i:${i++}" aria-current="${code === country}">
+          <span class="flag">${c.flag}</span><span><b>${c.name}</b><small>8 активностей</small></span>
+        </button>`).join('')}
+      ${region === REGIONS[REGIONS.length - 1] ? `<div class="tile soon" style="--i:${i++}"><span class="flag"></span><span><b>Далі</b><small>Нові країни</small></span></div>` : ''}
+    </div></section>`).join('');
+}
+$('#groups').addEventListener('click', e => {
+  const t = e.target.closest('.tile[data-code]');
+  if (t) swap(() => openCountry(t.dataset.code));
+});
+
+function showPicker() { renderPicker(); $('#swipe').hidden = true; $('#pick').hidden = false; scrollTo(0, 0); }
+
+function openCountry(code) {
+  if (code === country && items.length) { $('#pick').hidden = true; $('#swipe').hidden = false; return; }
+  country = code; persist();
+  const c = COUNTRIES[code];
+  items = buildDeck(code).filter(it => !saved.some(s => s.id === it.id));
+  idx = 0; past = [];
+  deck.querySelectorAll('.card').forEach(el => el.remove());
+  $('#country').innerHTML = `<span class="flag">${c.flag}</span>${c.name}<svg class="chev" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5l3-3"/></svg>`;
+  $('#pick').hidden = true; $('#swipe').hidden = false;
+  render(false);
+  restart(deck, 'deal');
+}
+$('#country').onclick = () => swap(showPicker);
+
+/* ---------- cards: sky, bubbles, a sun sitting on the horizon ---------- */
+function rng(str) { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ h >>> 15, 2246822507) ^ Math.imul(h ^ h >>> 13, 3266489909)) >>> 0) / 4294967296; }
+function art(id) {
+  const r = rng(id), hy = 190 + r() * 40; let s = '';
+  for (let i = 0; i < 6; i++) {
+    const rad = 10 + r() * 46, x = r() * 400, y = r() * (hy - 40), filled = r() > .45;
+    const style = `--dl:${(-r() * 7).toFixed(2)}s;--fx:${(r() * 24 - 12).toFixed(1)}px;--fy:${(r() * 20 - 10).toFixed(1)}px`;
+    s += filled
+      ? `<circle class="b" cx="${x}" cy="${y}" r="${rad}" fill="#fff" fill-opacity="${(.08 + r() * .14).toFixed(2)}" style="${style}"/>`
+      : `<circle class="b" cx="${x}" cy="${y}" r="${rad}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" style="${style}"/>`;
+  }
+  const sx = 90 + r() * 220, sr = 52 + r() * 26;
+  s += `<circle cx="${sx}" cy="${hy}" r="${sr}" fill="#ECEFEE" fill-opacity=".92"/>`;
+  s += `<rect y="${hy}" width="400" height="${300 - hy}" fill="#000" fill-opacity=".22"/>`;
+  s += `<rect x="0" y="${hy - 1}" width="400" height="2" fill="#fff" fill-opacity=".55"/>`;
+  s += [14, 26, 36].map((dy, i) => `<rect x="${sx - sr * (.7 - i * .2)}" y="${hy + dy}" width="${sr * (1.4 - i * .4)}" height="2" rx="1" fill="#fff" fill-opacity=".28"/>`).join('');
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${s}</svg>`;
+}
+const pin = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5a5 5 0 0 0-5 5c0 3.6 5 8 5 8s5-4.4 5-8a5 5 0 0 0-5-5zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>';
+function makeCard(it) {
+  const [label, color] = CATS[it.cat];
+  const el = document.createElement('article');
+  el.className = 'card'; el.dataset.id = it.id;
+  el.setAttribute('aria-label', `${it.title}, ${it.city}, ${it.date}`);
+  el.innerHTML = `
+    <div class="art" style="--c:${color}">${art(it.id)}<span class="pill">${label}</span><span class="pill when">${it.date}</span></div>
+    <div class="body">
+      <h3>${it.title}</h3>
+      <p class="meta"><span>${pin}${it.city}</span><span>Вік ${it.age}</span><span>${it.price}</span></p>
+      <p class="blurb">${it.blurb}</p>
+      <ul class="tags">${it.tags.map(t => `<li>${t}</li>`).join('')}</ul>
+    </div>
+    <span class="stamp yes" aria-hidden="true">Хочу</span><span class="stamp no" aria-hidden="true">Пас</span>`;
+  drag(el);
+  return el;
+}
+
+function render(enter = true) {
+  const want = items.slice(idx, idx + 3);
+  deck.querySelectorAll('.card').forEach(el => { if (!want.some(it => it.id === el.dataset.id)) el.remove(); });
+  want.forEach((it, i) => {
+    let el = deck.querySelector(`.card[data-id="${it.id}"]`);
+    if (!el) { el = makeCard(it); if (enter) el.classList.add('enter'); deck.append(el); }
+    el.style.setProperty('--d', i);
+    el.style.zIndex = 3 - i;
+    el.classList.toggle('is-top', i === 0);
+  });
+  const done = idx >= items.length;
+  $('#empty').hidden = !done;
+  if (done) $('#emptyText').textContent = `Усі активності ${COUNTRIES[country].loc} переглянуто. Глянь збережене або почни знову.`;
+  $('#bar').style.setProperty('--v', items.length ? idx / items.length : 1);
+  $('#pos').textContent = `${Math.min(idx + (done ? 0 : 1), items.length)} / ${items.length}`;
+  $('#undo').disabled = !past.length;
+  $('#yes').disabled = $('#no').disabled = done;
+  $('#count').textContent = saved.length || '';
+}
+const topCard = () => deck.querySelector('.card.is-top');
+
+/* ---------- gestures ---------- */
+function setLean(el, yes, no) {
+  el.style.setProperty('--yes', yes); el.style.setProperty('--no', no);
+  app.style.setProperty('--yes', yes); app.style.setProperty('--no', no);
+}
+function drag(el) {
+  let sx = 0, sy = 0, dx = 0, dy = 0, flip = 1, pts = [], active = false;
+  el.addEventListener('pointerdown', e => {
+    if (busy || el !== topCard() || e.button > 0) return;
+    active = true; sx = e.clientX; sy = e.clientY; dx = dy = 0; pts = [[e.clientX, e.timeStamp]];
+    const r = el.getBoundingClientRect();
+    flip = e.clientY - r.top > r.height / 2 ? -1 : 1; // grab low → tilt the other way, like a real card
+    el.setPointerCapture(e.pointerId);
+    el.style.transition = 'none'; el.classList.add('grab');
+  });
+  el.addEventListener('pointermove', e => {
+    if (!active) return;
+    dx = e.clientX - sx; dy = e.clientY - sy;
+    pts.push([e.clientX, e.timeStamp]); if (pts.length > 5) pts.shift();
+    el.style.transform = `translate3d(${dx}px,${dy}px,0) rotate(${dx * .06 * flip}deg)`;
+    const p = Math.min(1, Math.abs(dx) / (el.offsetWidth * .35));
+    setLean(el, dx > 0 ? p : 0, dx < 0 ? p : 0);
+    deck.style.setProperty('--p', p);
+  });
+  const end = e => {
+    if (!active) return;
+    active = false; el.classList.remove('grab');
+    const [x0, t0] = pts[0], [x1, t1] = pts[pts.length - 1];
+    const vx = (x1 - x0) / Math.max(16, t1 - t0); // px per ms
+    const far = Math.abs(dx) > el.offsetWidth * .35;
+    const flick = Math.abs(vx) > .5 && Math.sign(vx) === Math.sign(dx) && Math.abs(dx) > 24;
+    if (e.type === 'pointerup' && (far || flick)) decide(dx > 0 ? 1 : -1, { dy, vx });
+    else {
+      el.style.transition = 'transform .6s var(--spring)'; el.style.transform = '';
+      setLean(el, 0, 0); deck.style.setProperty('--p', 0);
+    }
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+}
+
+/* ---------- decisions ---------- */
+function decide(dir, f) {
+  const el = topCard();
+  if (busy || !el) return;
+  busy = true;
+  const item = items[idx];
+  const dur = f ? Math.round(Math.min(420, Math.max(220, 300 / Math.max(.6, Math.abs(f.vx))))) : 440;
+  el.classList.remove('grab');
+  setLean(el, dir > 0 ? 1 : 0, dir < 0 ? 1 : 0);
+  el.style.transition = `transform ${dur}ms cubic-bezier(.25,.7,.35,1)`;
+  el.style.transform = `translate3d(${dir * (innerWidth / 2 + el.offsetWidth * 1.2)}px,${f ? f.dy : -30}px,0) rotate(${dir * (f ? 28 : 18)}deg)`;
+  deck.style.setProperty('--p', 1);
+  app.style.setProperty('--yes', 0); app.style.setProperty('--no', 0);
+  if (dir > 0) { saved.push(item); persist(); celebrate(); }
+  if (navigator.userActivation?.hasBeenActive) navigator.vibrate?.(dir > 0 ? 12 : 6);
+  setTimeout(() => {
+    past.push({ item, dir }); idx++;
+    deck.style.setProperty('--p', 0);
+    render(); busy = false;
+  }, dur);
+}
+
+function undo() {
+  if (busy || !past.length) return;
+  const h = past.pop();
+  idx--;
+  if (h.dir > 0) saved = saved.filter(s => s.id !== h.item.id), persist();
+  render(false);
+  const el = topCard();
+  el.style.transition = 'none';
+  el.style.transform = `translate3d(${h.dir * innerWidth}px,-40px,0) rotate(${h.dir * 20}deg)`;
+  el.offsetWidth; // commit start position
+  el.style.transition = 'transform .65s var(--spring)';
+  el.style.transform = '';
+}
+
+/* ---------- delight ---------- */
+const MILESTONES = { 1: 'Збережено на твій горизонт.', 3: 'Три вибори. Широкий горизонт.', 5: 'Пʼять! Тиждень наповнюється.', 8: 'Вісім збережено. Легенда.' };
+let toastT;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200);
+}
+function restart(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+function celebrate() {
+  const btn = $('#yes'), c = $('#count');
+  c.textContent = saved.length;
+  restart(c, 'bump'); restart(btn, 'ring');
+  if (MILESTONES[saved.length]) toast(MILESTONES[saved.length]);
+  if (reduce) return;
+  const r = btn.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const cols = ['#C8344A', '#E3A03A', '#23596A', '#4E7646', '#6E5A86'];
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement('i'), size = 4 + Math.random() * 8;
+    s.className = 'spark';
+    Object.assign(s.style, { left: x + 'px', top: y + 'px', width: size + 'px', height: size + 'px', background: cols[i % cols.length] });
+    document.body.append(s);
+    const a = Math.random() * Math.PI * 2, d = 50 + Math.random() * 90;
+    s.animate([
+      { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+      { transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d - 40}px)) scale(0)`, opacity: 0 },
+    ], { duration: 600 + Math.random() * 400, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => s.remove();
+  }
+}
+
+/* ---------- saved sheet ---------- */
+const sheet = $('#sheet');
+function renderSaved() {
+  $('#list').innerHTML = saved.length
+    ? saved.map((it, i) => `<li style="--i:${i}"><span class="dot" style="--c:${CATS[it.cat][1]}"></span>
+        <span><b>${it.title}</b><small>${it.city} · ${it.date}</small></span>
+        <button class="x" data-id="${it.id}" aria-label="Прибрати: ${it.title}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></li>`).join('')
+    : '<li class="none">Поки порожньо. Свайпни вправо те, що зачепить.</li>';
+}
+function openSheet() { renderSaved(); sheet.showModal(); }
+$('#savedBtn').onclick = openSheet;
+$('#seeSaved').onclick = openSheet;
+$('#closeSheet').onclick = () => sheet.close();
+sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+$('#list').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  saved = saved.filter(s => s.id !== b.dataset.id);
+  persist(); renderSaved(); render();
+});
+
+/* ---------- wiring ---------- */
+$('#yes').onclick = () => decide(1);
+$('#no').onclick = () => decide(-1);
+$('#undo').onclick = undo;
+$('#restart').onclick = () => { const c = country; items = []; country = null; openCountry(c); };
+addEventListener('keydown', e => {
+  if ($('#swipe').hidden || sheet.open || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'ArrowRight') decide(1);
+  else if (e.key === 'ArrowLeft') decide(-1);
+  else if (e.key === 'Backspace' || e.key.toLowerCase() === 'z') undo();
+  else return;
+  e.preventDefault();
+});
+
+country ? openCountry(country) : showPicker();
+
+/* ---------- intro: horizon opens, app is revealed behind it ---------- */
+const intro = $('#intro');
+if (reduce) intro.remove();
+else {
+  let gone = false;
+  const open = () => {
+    if (gone) return; gone = true;
+    intro.classList.add('out');
+    if (!$('#pick').hidden) renderPicker(); else restart(deck, 'deal'); // replay entrance under the curtain
+    setTimeout(() => intro.remove(), 950);
+  };
+  const t = setTimeout(open, 2600);
+  intro.addEventListener('click', () => { clearTimeout(t); open(); });
+  addEventListener('keydown', () => { clearTimeout(t); open(); }, { once: true });
+}
+</script>
+</body>
+</html>
