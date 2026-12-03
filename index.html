@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;500&display=swap">
 <meta name="description" content="Horizon: гортай молодіжні активності Півночі та Балтії.">
 <title>Horizon</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cpath d='M5 17a8 8 0 0 1 16 0z' fill='%23E3A03A'/%3E%3Crect x='2' y='17' width='22' height='2.4' rx='1.2' fill='%2323596A'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23D93A4F'/%3E%3Cpath d='M8 21a8 8 0 0 1 16 0z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{
   /* layout: one centered phone column; deck fills the middle, thumb controls at the bottom */
@@ -38,22 +38,6 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .app{max-width:440px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;
   padding:max(16px,env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) max(20px,env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px))}
 .screen{display:flex;flex-direction:column;flex:1}
-
-/* ---------- intro: night sky → dawn, drawn on canvas ---------- */
-.intro{position:fixed;inset:0;z-index:100;background:#03060B;cursor:pointer;touch-action:none}
-.intro.revealing{background:transparent;pointer-events:none}
-.intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.intro .word{position:absolute;left:0;right:0;text-align:center;color:#FFF6EA;pointer-events:none}
-.intro .word b{display:block;font:300 clamp(26px,7vw,40px)/1 "Manrope",ui-sans-serif,-apple-system,"Segoe UI",sans-serif;letter-spacing:.55em;padding:.08em 0 .08em .55em;white-space:nowrap;overflow:hidden}
-.intro .word b span{display:inline-block;transform:translateY(120%);animation:letter 1.1s var(--expo) forwards;animation-delay:calc(2500ms + var(--i) * 70ms)}
-.intro .word small{display:block;margin-top:18px;font:500 11px/1.4 "Manrope",ui-sans-serif,-apple-system,"Segoe UI",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,232,206,.66);clip-path:inset(0 0 100% 0);animation:wipe 1s 3000ms var(--expo) forwards}
-@keyframes letter{to{transform:none}}
-@keyframes wipe{from{clip-path:inset(100% 0 0 0);transform:translateY(8px)}to{clip-path:inset(0);transform:none}}
-/* exit: letters slide up out of their line, no fading */
-.intro.revealing .word b span{transform:none;animation:letter-out .45s cubic-bezier(.7,0,.84,0) forwards;animation-delay:calc(var(--i) * 25ms)}
-.intro.revealing .word small{animation:wipe-out .4s cubic-bezier(.7,0,.84,0) forwards}
-@keyframes letter-out{to{transform:translateY(-120%)}}
-@keyframes wipe-out{from{clip-path:inset(0)}to{clip-path:inset(0 0 100% 0);transform:translateY(-8px)}}
 
 /* theme switch: the new theme spreads from the button */
 html.vt-theme::view-transition-old(root),html.vt-theme::view-transition-new(root){animation:none;mix-blend-mode:normal}
@@ -215,15 +199,10 @@ dialog::backdrop{background:rgba(10,12,14,.45);backdrop-filter:blur(4px);-webkit
 </head>
 <body>
 
-<div class="intro" id="intro" aria-hidden="true">
-  <canvas id="sky"></canvas>
-  <div class="word" id="word"><b><span style="--i:0">H</span><span style="--i:1">O</span><span style="--i:2">R</span><span style="--i:3">I</span><span style="--i:4">Z</span><span style="--i:5">O</span><span style="--i:6">N</span></b><small>Молодіжні активності Півночі та Балтії</small></div>
-</div>
-
 <div class="app">
 
   <section class="screen" id="pick" hidden>
-    <div class="brand-row"><div class="brand"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M5 17a8 8 0 0 1 16 0z" fill="#E3A03A"/><rect x="2" y="17" width="22" height="2.4" rx="1.2" fill="currentColor"/></svg>Horizon</div><button class="round theme-btn" aria-label="Перемкнути світлу чи темну тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
+    <div class="brand-row"><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#D93A4F"/><path d="M8 21a8 8 0 0 1 16 0z" fill="#fff"/></svg>Horizon</div><button class="round theme-btn" aria-label="Перемкнути світлу чи темну тему"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g><path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button></div>
     <div class="hero">
       <h1>Знайди свою <em>справу</em> на цей тиждень.</h1>
       <p>Обери країну. Гортай молодіжні активності поруч. Залишай ті, що запалюють.</p>
@@ -284,7 +263,6 @@ dialog::backdrop{background:rgba(10,12,14,.45);backdrop-filter:blur(4px);-webkit
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="sky-data.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -313,18 +291,18 @@ const CATS = {
 
 const FREE = 'Безкоштовно';
 const ACTS = [
-  ['outdoors', 'Вікенд на каяках серед шхер', 'Два дні веслування між островами, ночівля на теплих скелях, сауна на заході сонця. Спорядження й гіди включені, візьми теплі шкарпетки.', ['Для новачків', 'З ночівлею', 'Спорядження є'], '16–24', '€20'],
+  ['exchange', 'Молодіжний обмін: медіаграмотність', 'Вісім днів з учасниками з шести країн: розбираємо, як працює дезінформація, і разом створюємо кампанію для соцмереж. Дорогу й проживання покриває програма.', ['Обмін', '8 днів', 'Фінансується'], '18–30', FREE],
   ['climate', 'Молодіжна кліматична асамблея', 'Готуй реальні пропозиції разом із депутатами міської ради. Твої ідеї йдуть на офіційний порядок денний, а не в шухляду.', ['Громадське', 'Воркшоп', 'Перекус'], '15–25', FREE],
-  ['tech', 'Хак-вечір: {city}', 'Збудуй щось дивне за один вечір. Ментори, піца, жодних барʼєрів. Ще не програмуєш? Тим краще.', ['Код', 'Команди', 'Піца'], '15–22', FREE],
-  ['art', 'Команда муралу', 'Допоможи розписати 20-метрову стіну з місцевими художниками. Спершу день ескізів, потім день балончиків.', ['Мистецтво', '2 зустрічі', 'Надворі'], '16–26', FREE],
-  ['music', 'Хор для тих, хто не співає', 'Без прослуховувань і без осуду. Поп-пісні, великі гармонії, дуже гучно.', ['Музика', 'Щотижня', 'Без запису'], '15–29', FREE],
-  ['volunteer', 'Рятуємо їжу на велосипеді', 'Збирай надлишки з пекарень і розвози їх до громадських холодильників містом.', ['Волонтерство', 'Велосипед', '2 год'], '16–29', FREE],
-  ['exchange', 'Молодіжний обмін: 5 країн', 'Десять днів, пʼять країн, один спільний проєкт. Дорогу й проживання покрито.', ['Подорож', '10 днів', 'Фінансується'], '18–30', FREE],
-  ['sport', 'Нічний біг: {city}', '5 км під ліхтарями, будь-який темп вітається. Наприкінці гарячий шоколад, звісно.', ['Спорт', 'Щотижня', 'Усі рівні'], '16–29', FREE],
-  ['art', 'Майстерня зинів', 'Ріж, клей, ксерокопіюй, видавай. Додому підеш із власним надрукованим зином.', ['DIY', 'Друк', '3 год'], '14–24', '€5'],
-  ['outdoors', 'Лісова прогулянка по гриби', 'Дізнайся, які гриби стануть вечерею, а які заголовками новин. Веде місцевий рейнджер.', ['Природа', 'З гідом', 'Пів дня'], '14–26', FREE],
-  ['culture', 'Відкритий вечір дебатів', 'Обери сторону, а на півдорозі поміняйся. Гостри аргументи, позбувайся страху сцени.', ['Виступи', 'Знайомства', 'Вечір'], '15–25', FREE],
-  ['social', 'Вечір настільних ігор', 'Нове місто? Стіл незнайомців і стос настілок: найшвидший спосіб влитися.', ['Знайомства', 'Без запису', 'У приміщенні'], '16–29', '€3'],
+  ['tech', 'Civic-tech хакатон: {city}', 'За 48 годин командами створюємо прототипи цифрових сервісів на запит міста. Найсильніші проєкти отримують менторство й пілот.', ['Код', 'Команди', '48 годин'], '16–29', FREE],
+  ['volunteer', 'Волонтерство в центрі для новоприбулих', 'Допомагай підліткам, які щойно переїхали, з навчанням, мовою й першими кроками в місті. На старті — навчання для волонтерів.', ['Волонтерство', 'Щотижня', 'Навчання'], '18–30', FREE],
+  ['social', 'Менторська програма для новоприбулих', 'Пів року в парі з місцевим ровесником: щотижневі зустрічі, допомога з навчанням, роботою й мовою.', ['Менторство', '6 місяців', 'Онлайн і наживо'], '15–25', FREE],
+  ['culture', 'Молодіжна рада міста: відкритий набір', 'Рада має власний бюджет і голос у питаннях молодіжної політики. Подай заявку, щоб представляти свій район.', ['Громадське', '1 рік', 'Відбір'], '15–25', FREE],
+  ['outdoors', 'Вишкіл вожатих літніх таборів', 'Тиждень навчання: керування групою, безпека на воді, перша допомога. Після вишколу — оплачувана практика влітку.', ['Табір', '7 днів', 'Сертифікат'], '16–22', '€60'],
+  ['sport', 'Школа помічників тренера', 'Шість занять з методики, безпеки й роботи з дітьми, а потім практика в молодіжному спортклубі.', ['Спорт', '6 занять', 'Сертифікат'], '16–24', FREE],
+  ['art', 'Документальна фотолабораторія', 'Три місяці працюєш над власною фотоісторією про свою громаду разом із професійними фотографами. Наприкінці — виставка.', ['Фото', '3 місяці', 'Виставка'], '15–25', FREE],
+  ['music', 'Молодіжна студія звукозапису', 'Безкоштовний доступ до студії й наставника: запиши перше демо, навчися зведення й роботи з мікрофонами.', ['Музика', 'Щотижня', 'Обладнання є'], '14–24', FREE],
+  ['tech', 'Стажування в продуктовій ІТ-команді', 'Три місяці реальних задач у продуктовій команді, наставник і рекомендація після завершення. Для студентів і випускників.', ['Стажування', '3 місяці', 'Зі стипендією'], '18–29', 'Стипендія'],
+  ['culture', 'Мовний інтенсив для новоприбулих', 'Десять тижнів місцевої мови з викладачами: розмовні клуби, лексика для навчання й роботи, підготовка до іспиту A2.', ['Мова', '10 тижнів', 'Вечорами'], '15–29', FREE],
 ];
 
 const fmt = new Intl.DateTimeFormat('uk-UA', { weekday: 'short', day: 'numeric', month: 'short' });
@@ -332,10 +310,10 @@ function buildDeck(code) {
   const c = COUNTRIES[code], seed = [...code].reduce((a, ch) => a + ch.charCodeAt(0), 0);
   let day = 0;
   return Array.from({ length: 8 }, (_, n) => {
-    const [cat, title, blurb, tags, age, price] = ACTS[(seed + n * 5) % ACTS.length];
+    const act = (seed + n * 5) % ACTS.length, [cat, title, blurb, tags, age, price] = ACTS[act];
     const city = c.cities[n % c.cities.length];
     day += 1 + (seed + n) % 3;
-    return { id: `${code}-${n}`, cat, city, blurb, tags, age, price,
+    return { id: `${code}-${n}`, act, catLabel: CATS[cat][0], cat, city, blurb, tags, age, price,
       title: title.replace('{city}', city), date: fmt.format(new Date(Date.now() + day * 864e5)) };
   });
 }
@@ -370,7 +348,7 @@ function renderPicker() {
 }
 $('#groups').addEventListener('click', e => {
   const t = e.target.closest('.tile[data-code]');
-  if (t) swap(() => openCountry(t.dataset.code));
+  if (t && !busy) pickCountry(t.dataset.code, t);
 });
 
 function showPicker() { renderPicker(); $('#swipe').hidden = true; $('#pick').hidden = false; scrollTo(0, 0); }
@@ -386,6 +364,13 @@ function openCountry(code) {
   $('#pick').hidden = true; $('#swipe').hidden = false;
   render(false);
   restart(deck, 'deal');
+}
+// loading.js може обгорнути відкриття країни своєю анімацією: horizonLoading({code, country, items, from}, done)
+function pickCountry(code, from) {
+  if (window.horizonLoading && !reduce && !(code === country && items.length)) {
+    busy = true;
+    window.horizonLoading({ code, country: COUNTRIES[code], items: buildDeck(code), from }, () => { busy = false; openCountry(code); });
+  } else swap(() => openCountry(code));
 }
 $('#country').onclick = () => swap(showPicker);
 
@@ -590,6 +575,12 @@ addEventListener('keydown', e => {
 });
 
 country ? openCountry(country) : showPicker();
+window.HORIZON = {
+  itemById: id => items.find(it => it.id === id) || saved.find(it => it.id === id),
+  decide: dir => decide(dir),
+  get busy() { return busy || $('#swipe').hidden; },
+  CATS, COUNTRIES,
+};
 
 /* ---------- theme toggle ---------- */
 const root = document.documentElement;
@@ -609,279 +600,9 @@ document.querySelectorAll('.theme-btn').forEach(b => b.addEventListener('click',
   t.finished.catch(() => {}).then(() => root.classList.remove('vt-theme'));
 }));
 
-/* ---------- intro: northern sky turns to dawn, sunlight opens the app ---------- */
-const intro = $('#intro');
-if (reduce) intro.remove(); else runIntro();
-
-function runIntro() {
-  const cv = $('#sky'), ctx = cv.getContext('2d'), word = $('#word');
-  const clamp = x => x < 0 ? 0 : x > 1 ? 1 : x;
-  const out4 = x => 1 - Math.pow(1 - clamp(x), 4);
-  const inOut = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-  const prog = (t, a, b) => (t - a) / (b - a);
-  const expoInOut = x => (x = clamp(x), x === 0 || x === 1 ? x : x < .5 ? Math.pow(2, 20 * x - 10) / 2 : (2 - Math.pow(2, 10 - 20 * x)) / 2);
-
-  // The real sky over Helsinki looking north (sky-data.js: catalogue stars, constellation lines, Milky Way contours).
-  // All catalogue angles are degrees*10.
-  const SKY = window.SKY || { stars: [], lines: {}, labels: {}, mw: [] };
-  const D = Math.PI / 1800, RAD = Math.PI / 180;
-  const LAT = 60.17 * RAD, sLat = Math.sin(LAT), cLat = Math.cos(LAT);
-  const L0 = 20, SPAN = 20; // local sidereal time in degrees: time-lapse from L0, +SPAN over the intro
-  const pt = (ra, dec) => ({ ra: ra * D, sd: Math.sin(dec * D), cd: Math.cos(dec * D) });
-  // B−V → colour, blue-white … orange
-  const BV = [[-.4, 155, 176, 255], [-.2, 175, 195, 255], [0, 210, 222, 255], [.3, 245, 245, 255], [.6, 255, 244, 232], [.9, 255, 230, 200], [1.3, 255, 212, 165], [2, 255, 186, 120]];
-  const bvCol = bv => {
-    let i = 1; while (i < BV.length - 1 && bv > BV[i][0]) i++;
-    const a = BV[i - 1], b = BV[i], f = clamp((bv - a[0]) / (b[0] - a[0]));
-    return `rgb(${[1, 2, 3].map(j => Math.round(a[j] + (b[j] - a[j]) * f))})`;
-  };
-  const stars = [];
-  for (let i = 0, S = SKY.stars || []; i + 3 < S.length; i += 4) {
-    const s = pt(S[i], S[i + 1]), m = S[i + 2] / 10;
-    s.m = m; s.col = bvCol(S[i + 3] / 10); s.ph = i * .37;
-    s.r = Math.max(.35, Math.min(3, .5 * Math.pow(1.7, 4.5 - m)));
-    s.a = Math.min(1, Math.pow(clamp((6.3 - m) / 4.3), 1.5)); // faint stars stay a quiet dust
-    stars.push(s);
-  }
-  // only the few figures everyone knows; the rest of the sky stays unlabelled
-  const NAMES = { UMi: 'Мала Ведмедиця', Cas: 'Кассіопея', UMa: 'Велика Ведмедиця', Cep: 'Цефей' };
-  const spaced = t => t.toUpperCase().split('').join(' ');
-  // of Ursa Major keep just the Big Dipper's seven stars
-  const DIPPER = [[1659, 618], [1655, 564], [1785, 537], [1839, 570], [1935, 560], [2010, 549], [2069, 493]];
-  const dipper = (ra, dec) => DIPPER.some(([r, d]) => Math.abs(((ra - r) % 3600 + 5400) % 3600 - 1800) < 10 && Math.abs(dec - d) < 6);
-  // constellations draw in one after another, segment by segment
-  const CONS = Object.keys(NAMES).filter(id => (SKY.lines || {})[id]).map(id => {
-    const segs = [], lab = id === 'UMa' ? [1870, 470] : (SKY.labels || {})[id]; // UMa label under the Dipper, not the whole bear
-    for (const pl of SKY.lines[id]) for (let i = 0; i + 3 < pl.length; i += 2)
-      if (id !== 'UMa' || dipper(pl[i], pl[i + 1]) && dipper(pl[i + 2], pl[i + 3])) segs.push([pt(pl[i], pl[i + 1]), pt(pl[i + 2], pl[i + 3])]);
-    return { segs, lab: lab ? pt(lab[0], lab[1]) : null, txt: spaced(NAMES[id]) };
-  });
-  CONS.forEach((c, i) => c.at = 500 + 300 * i);
-  const MW = (SKY.mw || []).map(level => level.map(poly => { const p = []; for (let i = 0; i + 1 < poly.length; i += 2) p.push(pt(poly[i], poly[i + 1])); return p; }));
-  const POLARIS = pt(379.5, 892.6);
-  const mwc = document.createElement('canvas'), mctx = mwc.getContext('2d'), MWQ = .25; // Milky Way at quarter res, upscaled = soft
-  // equatorial → horizontal → stereographic view centred on north at the horizon; P = [x, y, sin(alt)]
-  const P = [0, 0, 0];
-  let lst = 0, k = 1;
-  const proj = s => {
-    const H = lst - s.ra, cH = Math.cos(H), sH = Math.sin(H);
-    const up = sLat * s.sd + cLat * s.cd * cH, east = -s.cd * sH, north = s.sd * cLat - s.cd * cH * sLat;
-    const q = 2 * k / Math.max(1e-3, 1 + north); // ponytail: 1e-3 not .05 guard; .05 pulls far-south points onto screen
-    P[0] = w / 2 + q * east; P[1] = hy - q * up; P[2] = up;
-    return P;
-  };
-
-  // soft glow sprite, drawn once
-  const glow = document.createElement('canvas'); glow.width = glow.height = 64;
-  { const g = glow.getContext('2d'), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(.18, 'rgba(255,255,255,.55)'); rg.addColorStop(.5, 'rgba(200,220,255,.12)'); rg.addColorStop(1, 'rgba(200,220,255,0)');
-    g.fillStyle = rg; g.fillRect(0, 0, 64, 64); }
-  // film grain, kills gradient banding
-  const grain = document.createElement('canvas'); grain.width = grain.height = 128;
-  { const g = grain.getContext('2d'), im = g.createImageData(128, 128);
-    for (let i = 0; i < im.data.length; i += 4) { const v = Math.random() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
-    g.putImageData(im, 0, 0); }
-  const grainPat = ctx.createPattern(grain, 'repeat');
-
-  let w, h, dpr, hy;
-  function layout() {
-    dpr = Math.min(devicePixelRatio || 1, 2);
-    w = innerWidth; h = innerHeight;
-    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-    hy = Math.round(h * .6);
-    k = Math.min(.29 * h, .55 * w);
-    mwc.width = Math.ceil(w * MWQ); mwc.height = Math.ceil(hy * MWQ);
-    word.style.top = hy + Math.max(40, Math.min(h * .07, 70)) + 'px';
-  }
-  layout();
-  addEventListener('resize', layout);
-
-  // ?frame=2600 freezes the intro at that millisecond (for screenshots)
-  const FRAME = parseFloat(new URLSearchParams(location.search).get('frame') ?? '-1');
-  let t0 = null, now = 0, revealAt = 3700, done = false;
-  const sunR = () => Math.max(38, Math.min(76, Math.min(w, h) * .085));
-
-  function frame(ts) {
-    if (done) return;
-    if (t0 === null) t0 = ts;
-    const t = now = FRAME >= 0 ? FRAME : ts - t0;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-
-    const dawn = inOut(prog(t, 2000, 3400)), sunP = inOut(prog(t, 2100, 3500));
-    lst = (L0 + SPAN * t / 3700) * RAD;
-    const sr = sunR(), sunX = w / 2, sunY = hy + sr * 1.1 - sunP * sr * 1.75;
-
-    // night sky
-    let g = ctx.createLinearGradient(0, 0, 0, hy);
-    g.addColorStop(0, '#02050A'); g.addColorStop(.7, '#07101B'); g.addColorStop(1, '#0D1A28');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, hy);
-    // dawn
-    if (dawn > 0) {
-      g = ctx.createLinearGradient(0, hy, 0, 0);
-      g.addColorStop(0, `rgba(248,176,104,${dawn})`); g.addColorStop(.1, `rgba(232,128,96,${dawn * .92})`);
-      g.addColorStop(.3, `rgba(160,86,112,${dawn * .7})`); g.addColorStop(.6, `rgba(52,56,98,${dawn * .42})`); g.addColorStop(1, 'rgba(10,18,36,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, hy);
-      g = ctx.createRadialGradient(sunX, hy, 0, sunX, hy, Math.max(w, h) * .7);
-      g.addColorStop(0, `rgba(255,206,140,${.5 * dawn})`); g.addColorStop(1, 'rgba(255,206,140,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, hy);
-    }
-
-    // the real sky, turning around Polaris (time-lapse), clipped to above the horizon
-    const starA = out4(prog(t, 0, 1000)) * (1 - dawn * .94), conA = (1 - dawn) * out4(prog(t, 400, 900));
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, hy); ctx.clip();
-    // airglow just above the horizon
-    g = ctx.createLinearGradient(0, hy, 0, hy - h * .16);
-    g.addColorStop(0, `rgba(70,120,130,${.16 * starA})`); g.addColorStop(1, 'rgba(70,120,130,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, hy - h * .16, w, h * .16);
-    // Milky Way: stacked contour levels, rendered small and scaled up so it reads as a soft band
-    if (starA > 0 && MW.length) {
-      mctx.setTransform(MWQ, 0, 0, MWQ, 0, 0); mctx.clearRect(0, 0, w, hy);
-      mctx.filter = 'blur(3px)'; // where unsupported, the quarter-res upscale alone keeps it soft
-      for (const level of MW) {
-        mctx.fillStyle = level === MW[0] ? 'rgba(190,205,255,.04)' : 'rgba(190,205,255,.065)'; mctx.beginPath();
-        for (const poly of level) poly.forEach((p, i) => { proj(p); i ? mctx.lineTo(P[0], P[1]) : mctx.moveTo(P[0], P[1]); });
-        mctx.fill('evenodd');
-      }
-      ctx.globalAlpha = starA; ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(mwc, 0, 0, mwc.width / MWQ, mwc.height / MWQ);
-    }
-    // stars: size, brightness and colour from magnitude and B−V; extinction near the horizon
-    if (starA > 0) for (let i = 0; i < stars.length; i++) {
-      const st = stars[i];
-      proj(st);
-      const x = P[0], y = P[1], alt = P[2];
-      if (alt <= 0 || x < -6 || x > w + 6 || y < -6) continue;
-      const ext = clamp(alt / .17), fade = clamp((t - st.m * 110) / 500); // .17 ≈ sin 10°; bright stars appear first
-      let a = starA * st.a * fade * (.15 + .85 * ext);
-      if (a <= .01) continue;
-      const r = st.r * (.6 + .4 * ext);
-      if (st.m < 2.5) {
-        a *= .9 + .1 * Math.sin(t * .005 + st.ph);
-        const z = 6 + (2.5 - st.m) * 7;
-        ctx.globalAlpha = a * .4; ctx.drawImage(glow, x - z / 2, y - z / 2, z, z);
-      }
-      ctx.globalAlpha = a; ctx.fillStyle = st.col;
-      if (r < .7) ctx.fillRect(x - r, y - r, r * 2, r * 2);
-      else { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); }
-    }
-    ctx.globalAlpha = 1;
-
-    // constellation lines (Stellarium style), then labels
-    const pol = proj(POLARIS), plx = pol[0], ply = pol[1];
-    const taken = [[plx + 8, ply - 18, 60, 14]];
-    if (conA > 0) {
-      ctx.lineWidth = 1; ctx.lineCap = 'round';
-      ctx.font = '500 9px Manrope, ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      for (const c of CONS) {
-        const n = clamp(prog(t, c.at, c.at + 800)) * c.segs.length;
-        if (n <= 0) continue;
-        ctx.strokeStyle = `rgba(110,150,215,${.5 * conA})`; ctx.beginPath();
-        for (let i = 0; i < n; i++) {
-          const [p1, p2] = c.segs[i];
-          proj(p1); const x1 = P[0], y1 = P[1], a1 = P[2];
-          proj(p2);
-          if (a1 < 0 || P[2] < 0) continue;
-          const f = Math.min(1, n - i);
-          ctx.moveTo(x1, y1); ctx.lineTo(x1 + (P[0] - x1) * f, y1 + (P[1] - y1) * f);
-        }
-        ctx.stroke();
-        const la = out4(prog(t, c.at + 500, c.at + 1100)) * conA;
-        if (la <= 0 || !c.lab) continue;
-        proj(c.lab);
-        if (P[2] <= 0 || P[0] < 0 || P[0] > w || P[1] < 0 || P[1] > hy - 14) continue;
-        const tw = ctx.measureText(c.txt).width, lx = Math.max(14, Math.min(w - 14 - tw, P[0] - tw / 2)), ly = Math.max(14, P[1]);
-        const box = [lx - 4, ly - 8, tw + 8, 16];
-        if (taken.some(b => box[0] < b[0] + b[2] && b[0] < box[0] + box[2] && box[1] < b[1] + b[3] && b[1] < box[1] + box[3])) continue;
-        taken.push(box);
-        ctx.globalAlpha = la * .7; ctx.fillStyle = '#8FAEDB';
-        ctx.fillText(c.txt, lx, ly); ctx.globalAlpha = 1;
-      }
-      // Polaris glint
-      const a = conA * out4(prog(t, 350, 900)), L = 9 + 3 * Math.sin(t * .003);
-      ctx.strokeStyle = `rgba(255,255,255,${.55 * a})`; ctx.lineWidth = .8;
-      ctx.beginPath(); ctx.moveTo(plx - L, ply); ctx.lineTo(plx + L, ply); ctx.moveTo(plx, ply - L); ctx.lineTo(plx, ply + L); ctx.stroke();
-      ctx.globalAlpha = a * .7; ctx.fillStyle = '#E8EEF8'; ctx.font = '500 10px Manrope, ui-sans-serif, system-ui, sans-serif';
-      ctx.fillText('Полярна', plx + 12, ply - 10); ctx.globalAlpha = 1;
-    }
-    ctx.restore();
-
-    // water
-    g = ctx.createLinearGradient(0, hy, 0, h);
-    g.addColorStop(0, '#0A1621'); g.addColorStop(1, '#020509');
-    ctx.fillStyle = g; ctx.fillRect(0, hy, w, h - hy);
-    if (dawn > 0) {
-      g = ctx.createLinearGradient(0, hy, 0, h);
-      g.addColorStop(0, `rgba(120,70,80,${.35 * dawn})`); g.addColorStop(.4, 'rgba(40,30,50,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, hy, w, h - hy);
-    }
-
-    // sun, clipped by the horizon
-    if (sunP > 0) {
-      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, hy); ctx.clip();
-      g = ctx.createRadialGradient(sunX, sunY, sr * .8, sunX, sunY, sr * 6);
-      g.addColorStop(0, `rgba(255,208,140,${.42 * sunP})`); g.addColorStop(.35, `rgba(250,150,100,${.14 * sunP})`); g.addColorStop(1, 'rgba(250,150,100,0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, w, hy);
-      g = ctx.createRadialGradient(sunX, sunY - sr * .35, sr * .05, sunX, sunY, sr);
-      g.addColorStop(0, '#FFF7E6'); g.addColorStop(.55, '#FFD594'); g.addColorStop(1, '#F7A65C');
-      ctx.globalAlpha = Math.min(1, sunP * 1.6); ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(sunX, sunY, sr, 0, 7); ctx.fill();
-      ctx.restore(); ctx.globalAlpha = 1;
-      // shimmering path on the water
-      const N = 30;
-      for (let k = 0; k < N; k++) {
-        const f = k / N, y = hy + 3 + f * f * (h - hy) * .6;
-        const len = sr * (2.1 - 1.5 * f) * (.5 + .5 * Math.sin(t * .0032 + k * 1.7));
-        const x = sunX - len / 2 + Math.sin(t * .0017 + k * .9) * sr * .18 * f;
-        ctx.fillStyle = `rgba(255,208,156,${sunP * (1 - f) * .6})`;
-        ctx.fillRect(x, y, len, 1 + f * 1.6);
-      }
-    }
-
-    // horizon hairline + glow
-    const hp = out4(prog(t, 1500, 2300));
-    if (hp > 0) {
-      const half = w * .5 * hp;
-      g = ctx.createLinearGradient(w / 2 - half, 0, w / 2 + half, 0);
-      g.addColorStop(0, 'rgba(255,230,200,0)'); g.addColorStop(.5, `rgba(255,236,214,${.45 + .5 * dawn})`); g.addColorStop(1, 'rgba(255,230,200,0)');
-      ctx.fillStyle = g; ctx.fillRect(w / 2 - half, hy - .5, half * 2, 1);
-      ctx.save(); ctx.translate(sunX, hy); ctx.scale(1, .06);
-      g = ctx.createRadialGradient(0, 0, 0, 0, 0, w * .5);
-      g.addColorStop(0, `rgba(255,214,160,${.25 * hp + .45 * dawn})`); g.addColorStop(1, 'rgba(255,214,160,0)');
-      ctx.fillStyle = g; ctx.fillRect(-w * .5, -w * .5, w, w); ctx.restore();
-    }
-
-    // grain
-    ctx.globalAlpha = .035; ctx.fillStyle = grainPat;
-    ctx.save(); ctx.translate((t * 7) % 128, (t * 3) % 128); ctx.fillRect(-128, -128, w + 256, h + 256); ctx.restore();
-    ctx.globalAlpha = 1;
-
-    // reveal: sunlight erases the scene from the sun outward
-    if (t >= revealAt) {
-      if (!intro.classList.contains('revealing')) {
-        intro.classList.add('revealing');
-        if (!$('#pick').hidden) renderPicker(); else restart(deck, 'deal');
-      }
-      // a crisp circle opens from the sun (canvas anti-aliasing is the only softness), a warm rim rides its edge
-      const r = expoInOut(prog(t, revealAt, revealAt + 800));
-      const R = (Math.hypot(Math.max(sunX, w - sunX), Math.max(sunY, h - sunY)) + 12) * r;
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.beginPath(); ctx.arc(sunX, sunY, R, 0, 7); ctx.fill();
-      ctx.globalCompositeOperation = 'source-over';
-      if (R > 0 && r < 1) {
-        ctx.beginPath(); ctx.arc(sunX, sunY, R + 1, 0, 7);
-        ctx.strokeStyle = 'rgba(255,214,160,.22)'; ctx.lineWidth = 7; ctx.stroke();
-        ctx.strokeStyle = 'rgba(255,240,218,.9)'; ctx.lineWidth = 1.6; ctx.stroke();
-      }
-      if (r >= 1) { done = true; removeEventListener('resize', layout); intro.remove(); return; }
-    }
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-  const skip = () => { revealAt = Math.min(revealAt, now); };
-  intro.addEventListener('click', skip);
-  addEventListener('keydown', skip, { once: true });
-}
 </script>
+<script src="intro.js"></script>
+<script src="loading.js"></script>
+<script src="details.js"></script>
 </body>
 </html>
