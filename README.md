@@ -9,3 +9,5 @@
 - Один файл, без залежностей і збірки. Світла й темна тема, `prefers-reduced-motion`.
 
 Активності в демо вигадані.
+
+Дані зоряного неба: [d3-celestial](https://github.com/ofrohn/d3-celestial) (Olaf Frohn, BSD-3-Clause), на основі каталогів Hipparcos і Yale Bright Star.
